@@ -22,3 +22,7 @@ CV_Portfolio_Session_Summary.md
 # Local reference screenshots, never published
 web-production-before/
 Lab-before/
+
+# Case study drafts, private working notes
+case-studies/*/DRAFT*.md
+case-studies/*/UPDATE-*.md
