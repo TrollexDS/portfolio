@@ -22,6 +22,7 @@ const CASE_STUDIES = [
   { key: 'plugin',    slug: 'figma-plugin-rayo-thumbnails', title: 'Streamlining the Design Process & Improving Efficiency at Scale' },
   { key: 'layerlint', slug: 'figma-plugin-layer-lint',      title: "Your layers are the prompt. Make sure they're worth reading." },
   { key: 'designlab', slug: 'rayo-design-lab',              title: 'The Platform That Lets Our Whole Design Team Prototype with AI' },
+  { key: 'inspect',   slug: 'foundry-inspect-mode',         title: 'What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves' },
   { key: 'agenticds', slug: 'agentic-design-system',        title: "I didn't use AI to build a design system. I built a design system that AI can use." },
   { key: 'ds',        slug: 'rayo-design-system',           title: 'Refactoring the Rayo Design System for Scalability & Consistency' },
   { key: 'schedule',  slug: 'rayo-schedule',                title: 'Challenging the Brief: From Station Pages to Schedule' },

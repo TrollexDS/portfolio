@@ -21,6 +21,7 @@ const CARD_KEY_TO_SLUG = {
   schedule:  'rayo-schedule',
   layerlint: 'figma-plugin-layer-lint',
   designlab: 'rayo-design-lab',
+  inspect:   'foundry-inspect-mode',
 }
 
 /**

@@ -147,6 +147,20 @@ const caseStudies = [
     summary:
       'Designing with AI on its own was a gamble, and even once it worked it only worked for me. The Rayo Design Lab is a platform where AI builds inside the real Rayo components and tokens, and where any designer on the team - no Terminal, no git, no code - can brief it, see several directions side by side in every state, and share the result. Faster to prototype, so more of us explore more of the options before we choose.',
   },
+  {
+    slug: 'foundry-inspect-mode',
+    cardKey: 'inspect',
+    card: 'FoundryInspectCard',
+    title: 'What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves',
+    description:
+      'Inspect mode in Rayo Labs Foundry - every market sees its own Rayo before launch, and can point at anything on screen to see what it is, who owns it and whether changing it needs a release.',
+    about:
+      'Inspect mode for Rayo Labs Foundry: pixel-perfect Production pages for nine markets, with a card for anything on screen that says who owns it, where it is changed and whether it needs an app release.',
+    datePublished: '2026-12-05',
+    dateModified:  '2026-12-05',
+    summary:
+      'Rayo’s markets plan their version of the app long before they can see it. Foundry already held pixel-perfect rebuilds of every screen; Inspect mode made them answer what each part is, who owns it and whether changing it needs a release, so our Customer Success manager plans with markets from the screens themselves.',
+  },
 ]
 
 module.exports = {

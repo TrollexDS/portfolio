@@ -776,3 +776,53 @@
   transition: color 0.5s ease;
 }
 
+
+
+/* Foundry: Inspect mode - draft case study, off the grid (FoundryInspectCard) */
+.foundry-inspect-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.fim-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fim-hero-wrap {
+  border-radius: 32px;
+  overflow: hidden;
+  margin-top: 40px;
+}
+
+.fim-hero-wrap .cs-hero-video {
+  margin-top: 0;
+}
+
+/* Two screenshots side by side, stacked on narrow screens */
+.fim-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.fim-pair .cs-cover-img {
+  margin: 0;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .fim-pair { grid-template-columns: 1fr; }
+}
+
+/* A single tall capture shouldn't fill the whole column */
+.fim-img--tall {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+

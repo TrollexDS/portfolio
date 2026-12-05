@@ -15,6 +15,7 @@ import StravaCard     from './components/cards/StravaCard.js'
 import AgenticDSCard  from './components/cards/AgenticDSCard.js'
 import LayerLintCard from './components/cards/LayerLintCard.js'
 import RayoDesignLabCard from './components/cards/RayoDesignLabCard.js'
+import FoundryInspectCard from './components/cards/FoundryInspectCard.js'
 import UXQuoteCard   from './components/cards/UXQuoteCard.js'
 import DSQuoteCard   from './components/cards/DSQuoteCard.js'
 import AIQuoteCard   from './components/cards/AIQuoteCard.js'
@@ -37,6 +38,7 @@ const CARD_ENTRIES = [
   { key: 'plugin',     comp: PluginCard },
   { key: 'layerlint',  comp: LayerLintCard },
   { key: 'designlab',  comp: RayoDesignLabCard },
+  { key: 'inspect',    comp: FoundryInspectCard },
   { key: 'aiquote',    comp: AIQuoteCard },
   { key: 'agenticds',  comp: AgenticDSCard },
   { key: 'ds',         comp: RayoDSCard },
@@ -80,6 +82,7 @@ export default defineComponent({
       'rayo-schedule':                'schedule',
       'figma-plugin-layer-lint':      'layerlint',
       'rayo-design-lab':              'designlab',
+      'foundry-inspect-mode':         'inspect',
     }
 
     function resolveCardKey() {

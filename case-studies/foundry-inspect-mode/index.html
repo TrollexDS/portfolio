@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    Resolve every relative asset (src/main.js, src/styles/main.css, images
+    referenced by card components) against the site root, not this sub-path.
+  -->
+  <base href="/">
+  <title>What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves — Alex Chiu</title>
+
+  <!-- Primary meta -->
+  <meta name="description" content="Inspect mode in Rayo Labs Foundry - every market sees its own Rayo before launch, and can point at anything on screen to see what it is, who owns it and whether changing it needs a release.">
+  <meta name="author" content="Alex Chiu">
+  <meta name="google-site-verification" content="9zQw4UHcwYqwT2q0UXKJDQRxTjX3MGDeeQ41pkwCxrM">
+  <link rel="canonical" href="https://mchiu.co.uk/case-studies/foundry-inspect-mode/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alex Chiu — Portfolio">
+  <meta property="og:title" content="What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves">
+  <meta property="og:description" content="Inspect mode in Rayo Labs Foundry - every market sees its own Rayo before launch, and can point at anything on screen to see what it is, who owns it and whether changing it needs a release.">
+  <meta property="og:url" content="https://mchiu.co.uk/case-studies/foundry-inspect-mode/">
+  <meta property="og:image" content="https://mchiu.co.uk/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves">
+  <meta property="og:locale" content="en_GB">
+
+  <!-- Twitter/X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves">
+  <meta name="twitter:description" content="Inspect mode in Rayo Labs Foundry - every market sees its own Rayo before launch, and can point at anything on screen to see what it is, who owns it and whether changing it needs a release.">
+  <meta name="twitter:image" content="https://mchiu.co.uk/og-image.png">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5TGGHPNWL1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5TGGHPNWL1');
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Fredoka:wght@600&family=Inter:wght@400&family=Tiny5&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/main.css?v=7f50912">
+
+  <!-- SEO fallback: hidden by default (JS users never see it), shown via <noscript> when JS is off -->
+  <style>.seo-fallback { display: none; }</style>
+  <noscript>
+    <style>
+      .seo-fallback { display: block !important; }
+      *, *::before, *::after { cursor: auto !important; }
+      a, a *, button, button * { cursor: pointer !important; }
+    </style>
+  </noscript>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mchiu.co.uk/case-studies/foundry-inspect-mode/",
+      "headline": "What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves",
+      "name": "What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves",
+      "url": "https://mchiu.co.uk/case-studies/foundry-inspect-mode/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mchiu.co.uk/case-studies/foundry-inspect-mode/"
+      },
+      "about": "Inspect mode for Rayo Labs Foundry: pixel-perfect Production pages for nine markets, with a card for anything on screen that says who owns it, where it is changed and whether it needs an app release.",
+      "description": "Inspect mode in Rayo Labs Foundry - every market sees its own Rayo before launch, and can point at anything on screen to see what it is, who owns it and whether changing it needs a release.",
+      "image": "https://mchiu.co.uk/og-image.png",
+      "genre": "Case study",
+      "inLanguage": "en-GB",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mchiu.co.uk/#alex",
+        "name": "Alex Chiu",
+        "url": "https://mchiu.co.uk/",
+        "jobTitle": "Senior Product Designer"
+      },
+      "publisher": {
+        "@id": "https://mchiu.co.uk/#alex"
+      },
+      "isPartOf": {
+        "@id": "https://mchiu.co.uk/#site"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mchiu.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case studies",
+          "item": "https://mchiu.co.uk/#case-studies"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves",
+          "item": "https://mchiu.co.uk/case-studies/foundry-inspect-mode/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="app" data-case-study="inspect">
+    <!--
+      No-JS / pre-hydration fallback. Vue replaces this on mount, so JS users
+      never see it. Serves as indexable content for search and LLM crawlers.
+
+      Server-rendered from the case study's Vue card at build time (see
+      scripts/lib/render-card.mjs). Falls back to the short summary only if
+      the config entry has no `card`.
+    -->
+    <main class="seo-fallback" style="max-width:720px;margin:0 auto;padding:48px 24px;font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6;color:#1a1a1a;">
+      <p style="margin:0 0 16px;"><a href="/">← Back to all work</a></p>
+      <article>
+        <h1 style="font-family:'Syne',sans-serif;font-size:2rem;margin:0 0 12px;">What Is This, and Who Owns It? Making Rayo’s Screens Answer for Themselves</h1>
+        <p>Rayo is one app for nine markets, from the UK to Slovakia, and each market’s business unit plans its version long before launch: which features it wants, what it needs to translate, what content it has to get ready. Our Customer Success team works with every one of them. What they could show was a TestFlight build, and its pages were always half empty, because the content wasn’t in yet. Without content, many features don’t appear at all, so a market couldn’t see what it could have, or what it could hide with a feature flag.</p>
+<p>Foundry, the prototyping platform I built for our design team, already held pixel-perfect rebuilds of the app’s screens. When I showed it to Customer Success, they saw a use we hadn’t: it could show any market how its Rayo would look once its content was in. So I added Inspect mode. Point at anything on a screen and it says what it is, who owns it, where it’s changed and whether changing it needs a release. They now plan with markets from the screens themselves.</p>
+
+<h2>My role</h2>
+<p>Design and development. I built Foundry, then designed and built Inspect mode, sourcing its answers from GrowthBook, Brands Manager, Crowdin, Podplay Studio and Braze. Another designer I work with brought our translations into Foundry and added each market, working out what each one shows.</p>
+
+<h2>Impact</h2>
+<h3>📝 Planning from the screens, not from descriptions</h3>
+<p>Our Customer Success manager now runs discussions and planning with every market from Foundry, showing them their app with everything in: which features they can have, and which they can hide.</p>
+<h3>🌍 Every market’s version from one link</h3>
+<p>One switch redraws a page for any of nine markets: its language, its stations and shows, its sign-in rules, whether it sells Premium. Nobody has to wait for content to be loaded into a build.</p>
+<h3>🔍 Feature questions answered without logging in to GrowthBook</h3>
+<p>Checking what a market had switched on used to mean logging in to GrowthBook. Inspect shows it on the screen: whether a part is an on/off feature, wording, content or built in, who owns it, and whether changing it needs a release.</p>
+<h3>🔤 Translation mistakes caught on the screen</h3>
+<p>Inspect shows which words come from Crowdin and which are hardcoded, so a market can check its own translations in place and spot mistakes while there’s still time to fix them.</p>
+
+<h2>Problem</h2>
+<p>Markets plan their Rayo long before they can see it. That showed up in three ways.</p>
+<p><strong>TestFlight showed half the app.</strong> Earlier on, while a market is deciding what it wants, a TestFlight build has little to show: most had no content in them, because markets hadn’t got it ready yet. What our Customer Success manager needed was to show a market how its app could look once its content was in, and explain which features it could have.</p>
+<p><strong>No one could see their own market.</strong> Rayo is one app, but each market’s version differs: its language, its stations and podcasts, whether sign-in is optional, whether it sells Premium. A build showed one of those at most.</p>
+<p><strong>Checking anything meant going somewhere else.</strong> Some of what’s on screen is content a market loads, some is wording in Crowdin, some is a feature a market chose and our central product team switched on for it, and some is built into the app and only changes with a release. From the outside they all look the same. To answer “is this on for us?”, our Customer Success manager had to log in to GrowthBook and look it up.</p>
+<p>None of this caused problems at launch: the team makes sure every market has what it needs before go-live. The cost came earlier, in planning conversations held with nothing to look at.</p>
+
+<h2>The screens already existed</h2>
+<p>Foundry was built so designers could prototype with AI from the real app, so it already held Production pages: pixel-perfect rebuilds of the app’s screens, on iPhone, iPad and Android. Another designer I work with then brought our translations in and added each market, working out what each one shows: whether it has the Music tab, Premium podcasts and so on. Any page could now be drawn as any market’s Rayo.</p>
+<p>We’d built all of that for designers. Customer Success saw a second use: the thing he’d been trying to describe was already on a page he could send. That left the third problem. Seeing a screen settles how it looks. It doesn’t say which parts are features, which are translations, or who to ask about them.</p>
+<p>The For you tab in Foundry for each of the nine markets: United Kingdom, Ireland, Denmark, Finland, Norway, Poland, Portugal, Slovakia, Sweden. Each is in its own language, with its own stations and shows.</p>
+<p><em>The same For you tab in all nine markets: its language, its stations, its shows</em></p>
+
+<h2>Inspect mode</h2>
+<p>Switch on Inspect on any Production page and the page stops taking taps. Point at anything to outline it, and click it to open a card that says where it comes from and how it gets changed.</p>
+<p><strong>Written for the market, not for engineers.</strong> Every card answers the same three things: who owns it, where it’s changed, and whether it needs a release. Flag names and string keys are there for our team, folded away under “For the team”, so they don’t get in the way.</p>
+<ul><li><strong>On/off feature</strong> - a feature the market chose. Set by our central product team in GrowthBook. No app release.</li> <li><strong>Wording</strong> - copy, translated automatically in Crowdin. No app release.</li> <li><strong>Content</strong> - a station, show, schedule or artwork. Content team, in Brands Manager. No app release.</li> <li><strong>Podcast</strong> - a podcast or episode, with the field it’s set in. Content team, in Podplay Studio. No app release.</li> <li><strong>Campaign</strong> - a promotional card. Marketing team, in Braze. No app release.</li> <li><strong>Built in</strong> - text or an icon written into the app. Rayo app team. Needs an app release.</li></ul>
+<p>The last answer matters most to a market. It’s the difference between “tell the content team” and “wait for the next app release”.</p>
+<p>Inspect, Source view, on the Danish For you screen, with Programoversigter selected. 1 · On/off feature: Schedule · on in Denmark. Owned by Product team, changed in GrowthBook, no app release. 2 · Wording: “Programoversigter” · English “Stations &amp; Schedules”. Owned by Crowdin (automatic), changed in Crowdin, no app release.</p>
+<p><strong>Translations checked in place.</strong> Words that come from Crowdin say so, with the market’s string beside Crowdin’s English. Words that don’t are called built in. A market reviewing its screens can see what’s translated, what’s hardcoded, and where a translation is wrong.</p>
+<p><strong>One answer per thing, not one per element.</strong> A tab that’s a setting, a feature and a piece of copy gets one card with three numbered parts. A whole page that’s a feature, like Schedule or the Music tab, says so once with a tag beside the phone, instead of repeating it on everything inside.</p>
+<p><strong>Nothing is labelled by hand.</strong> Inspect works out where something comes from by looking at what was clicked and matching it against data from GrowthBook, Brands Manager, Crowdin, Podplay Studio and Braze. That means every page, on every device and in every market, is inspectable without being touched, and a new page is covered the day it’s added. It also had to deal with words that are two things at once: “Radio” is a tab name and the genre of a Finnish show. Inspect settles it by what the words are sitting in.</p>
+<p>It’s only on Production pages. Prototypes are ideas, not what a market will get, so Inspect doesn’t offer an answer there.</p>
+
+<h2>Honest about what it knows</h2>
+<p>A confident wrong answer would send a market to the wrong team, or have them wait for a release they didn’t need. So Inspect says what it doesn’t know.</p>
+<p><strong>Flags come from a snapshot, not a live connection.</strong> The flag list is a snapshot of GrowthBook, and whether a feature is on in a market comes from that market’s page: if the page draws it, it’s on there. Foundry deliberately doesn’t hold a live connection to production systems, for security, and the card says when the snapshot is from.</p>
+<p><strong>A switched-off part can’t be inspected.</strong> If a market has it off, it isn’t drawn, so there’s nothing to click. The card never implies a feature is missing when it’s only off.</p>
+<p><strong>Gaps are named, not hidden.</strong> Flags nobody could yet tie to a part of the screen are listed as still to map, not guessed at. Copy that a page shows without going through our translations is called built in until it’s fixed.</p>
+
+<h2>A second team found it</h2>
+<p>Inspect was built for planning with markets, but our QA team reaches for it too, now and then. Before, they named a component by what it looked like on screen, or with a short description. Its Names view outlines the component under the pointer and says what it’s called in Figma, on iOS and on Android, with a block to paste into a ticket, so a ticket can use the same name the designers and developers do.</p>
+<p>Inspect, Names view, on the Danish For you screen, with a Continue listening card selected: Listening Cards in Figma&#39;s Design System, ContinueListeningView.ItemView on iOS and ContinueListeningCard on Android. It sits in ContinueListening, and Copy for ticket puts all three names in one block.</p>
+
+<h2>Outcome</h2>
+<p>Our Customer Success manager now plans with markets from Foundry, and answers feature, wording and content questions on the screen instead of in GrowthBook. Asked what he’d miss if it went away, he said being able to show the design reference when talking to markets.</p>
+<p>It also changed who Foundry is for. I built it so designers could explore ideas with AI from the real app. <strong>The same screens turned out to answer a planning problem for a team outside design, and the best idea in this project, that the pages could do that, came from him, not from me.</strong></p>
+
+<h2>What’s next</h2>
+<ul><li>Explore a live connection to GrowthBook, so the flag list is always current instead of a snapshot. That starts with Global Technology Infrastructure &amp; Operations, to make sure connecting doesn’t open a security risk</li> <li>Until then, keep the flag list and each market’s pages in step with GrowthBook as markets change what they want</li> <li>Map the flags still marked as unclear</li></ul>
+<p>A market can now see its app, and see what’s theirs to change.</p>
+        <p style="margin-top:24px;">Written by <a href="/">Alex Chiu</a>, Senior Product Designer in London. Contact: <a href="mailto:alex@mchiu.co.uk">alex@mchiu.co.uk</a>.</p>
+      </article>
+      <noscript>
+        <p style="margin-top:32px;padding:12px 16px;background:#f5f0e8;border-radius:8px;"><strong>Note:</strong> this case study is best viewed with JavaScript enabled for the full interactive experience.</p>
+      </noscript>
+    </main>
+  </div>
+
+  <!--
+    Vue 3 via CDN (ES module build).
+    `integrity` on the import map is the newer Import Map Integrity spec
+    (Chrome 127+, ignored silently in Safari/Firefox — safe to include).
+  -->
+  <script type="importmap">
+    {
+      "imports": {
+        "vue": "https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.esm-browser.prod.min.js"
+      },
+      "integrity": {
+        "https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.esm-browser.prod.min.js": "sha384-WehEzmhr8LLx5jGT+36WEUtwMYcCu/8qIdnEWQgSV4m4N+nwjHqk0nqeDogd8v7V"
+      }
+    }
+  </script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"
+    integrity="sha384-J8C0MvgX4WP58J4N2W99vCKd2J6z99ynOJ5bEfE6jeP7kVTW1drYtv/jzrxM5jbm"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script type="module" src="src/main.js?v=7f50912"></script>
+
+  <!-- Lazy-load videos: loads and autoplays when scrolled into view -->
+  <script>
+    (function () {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return
+          const video = entry.target
+          const src = video.dataset.src
+          if (!src) return
+          video.src = src
+          video.removeAttribute('data-src')
+          video.play().catch(() => {})
+          io.unobserve(video)
+        })
+      }, { rootMargin: '200px' })
+
+      const mo = new MutationObserver(() => {
+        document.querySelectorAll('video[data-src]').forEach(v => io.observe(v))
+      })
+      mo.observe(document.getElementById('app'), { childList: true, subtree: true })
+    })()
+  </script>
+</body>
+</html>

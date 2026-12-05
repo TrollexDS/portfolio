@@ -10,11 +10,14 @@ const CLICKABLE_SELECTOR = 'a[href], button:not(:disabled), [role="button"], sel
 // Clickable, but they draw their own hover: the nav's ghost pill, and the
 // scroll toggle's ghosts/ticks (which are drawn from the arrow).
 const OWN_HOVER_SELECTOR = '.nav-pills, .lazy-toggle:not(.theme-toggle)'
+// Asks for the plus: pointing here picks something out (the Inspect demo).
+const PLUS_SELECTOR = '[data-cursor="plus"]'
 
 /* ── Shape definitions ──────────────────────────────────────
    Each shape = { start: [x,y], segs: [[cp1x,cp1y, cp2x,cp2y, ex,ey], …] }
-   Both must have exactly 8 cubic-bézier segments so every
-   vertex on the arrow has a partner on the beam to lerp to.
+   Drawn in 8 cubic-bézier segments, then each split in two
+   (halve), so every shape has the 16 the plus needs and every
+   vertex has a partner to lerp to.
    ViewBox: 0 0 28 30  →  rendered at 17 × 18 px.
 ─────────────────────────────────────────────────────────── */
 
@@ -71,6 +74,48 @@ const DOT = (() => {
   return { start: pt(a0), segs }
 })()
 
+// Plus — two rounded bars, as 16 segments clockwise from the top bar's
+// top-left: each end is two quarter arcs, each side a straight cubic.
+const PLUS_L  = 11         // centre to the end of a bar, before its round end
+const PLUS_W  = 2.1        // half a bar's width
+const PLUS = (() => {
+  const cx = 14, cy = 15, L = PLUS_L, w = PLUS_W, k = 0.5523 * w
+  const segs = []
+  let at = [cx - w, cy - L]
+  const line = (x, y) => {
+    segs.push([at[0] + (x - at[0]) / 3, at[1] + (y - at[1]) / 3, at[0] + (x - at[0]) * 2 / 3, at[1] + (y - at[1]) * 2 / 3, x, y])
+    at = [x, y]
+  }
+  // a round end to q, bulging along (ux, uy), in two quarter arcs through its tip
+  const end = (qx, qy, ux, uy) => {
+    const dx = (qx - at[0]) / (2 * w), dy = (qy - at[1]) / (2 * w)
+    const tx = (at[0] + qx) / 2 + ux * w, ty = (at[1] + qy) / 2 + uy * w
+    segs.push([at[0] + ux * k, at[1] + uy * k, tx - dx * k, ty - dy * k, tx, ty])
+    segs.push([tx + dx * k, ty + dy * k, qx + ux * k, qy + uy * k, qx, qy])
+    at = [qx, qy]
+  }
+  end(cx + w, cy - L, 0, -1);  line(cx + w, cy - w); line(cx + L, cy - w)   // top bar, then right
+  end(cx + L, cy + w, 1, 0);   line(cx + w, cy + w); line(cx + w, cy + L)
+  end(cx - w, cy + L, 0, 1);   line(cx - w, cy + w); line(cx - L, cy + w)
+  end(cx - L, cy - w, -1, 0);  line(cx - w, cy - w); line(cx - w, cy - L)
+  return { start: [cx - w, cy - L], segs }
+})()
+
+// Split every segment of a shape in two (de Casteljau at t = 0.5): the
+// same drawing, in twice the segments.
+function halve({ start, segs }) {
+  const out = []
+  let [x0, y0] = start
+  for (const [x1, y1, x2, y2, x3, y3] of segs) {
+    const ax = (x0 + x1) / 2, ay = (y0 + y1) / 2, bx = (x1 + x2) / 2, by = (y1 + y2) / 2
+    const cx = (x2 + x3) / 2, cy = (y2 + y3) / 2, dx = (ax + bx) / 2, dy = (ay + by) / 2
+    const ex = (bx + cx) / 2, ey = (by + cy) / 2, mx = (dx + ex) / 2, my = (dy + ey) / 2
+    out.push([ax, ay, dx, dy, mx, my], [ex, ey, cx, cy, x3, y3])
+    x0 = x3; y0 = y3
+  }
+  return { start, segs: out }
+}
+
 /* ── Hotspot offsets (px) ───────────────────────────────────
    Arrow tip  ≈ (1, 2)  in viewBox → basically (0, 0) in px
    Beam centre ≈ (2, 15) in viewBox → needs ≈ (−1.2, −9) px
@@ -78,6 +123,7 @@ const DOT = (() => {
 const ARROW_OFFSET = [0, 0]
 const BEAM_OFFSET  = [-1.2, -9]
 const DOT_OFFSET   = [-DOT_CX * 17 / 28, -DOT_CY * 18 / 30]   // centre on the pointer
+const PLUS_OFFSET  = DOT_OFFSET                               // the plus shares the dot's centre
 
 const ARROW_SCALE  = 17 / 28   // viewBox units → px, as the cursor is drawn
 
@@ -99,6 +145,7 @@ const SVG_NS        = 'http://www.w3.org/2000/svg'
 const ARROW_STROKE = 2
 const BEAM_STROKE  = 1.2
 const DOT_STROKE   = 1.5
+const PLUS_STROKE  = 1.5
 // The dot sits on top of what it points at, so it's see-through
 const DOT_FILL_OPACITY = 0.55
 const DURATION     = 200  // ms
@@ -128,9 +175,10 @@ function buildPath(a, b, t) {
    change of target can start from whatever is drawn mid-morph.
 ─────────────────────────────────────────────────────────── */
 const STATES = {
-  arrow: { shape: ARROW, offset: ARROW_OFFSET, stroke: ARROW_STROKE, fill: 1 },
-  beam:  { shape: BEAM,  offset: BEAM_OFFSET,  stroke: BEAM_STROKE,  fill: 1 },
-  dot:   { shape: DOT,   offset: DOT_OFFSET,   stroke: DOT_STROKE,   fill: DOT_FILL_OPACITY },
+  arrow: { shape: halve(ARROW), offset: ARROW_OFFSET, stroke: ARROW_STROKE, fill: 1 },
+  beam:  { shape: halve(BEAM),  offset: BEAM_OFFSET,  stroke: BEAM_STROKE,  fill: 1 },
+  dot:   { shape: halve(DOT),   offset: DOT_OFFSET,   stroke: DOT_STROKE,   fill: DOT_FILL_OPACITY },
+  plus:  { shape: PLUS,         offset: PLUS_OFFSET,  stroke: PLUS_STROKE,  fill: 1 },
 }
 
 function mixState(a, b, t) {
@@ -160,7 +208,7 @@ export default defineComponent({
     const visible = ref(false)
 
     // Morph state (all mutated inside rAF — not reactive on purpose)
-    let mode     = 'arrow' // 'arrow' | 'beam' | 'dot'
+    let mode     = 'arrow' // 'arrow' | 'beam' | 'dot' | 'plus'
     let shown    = STATES.arrow   // what's drawn now (may be mid-morph)
     let animFrom = STATES.arrow
     let animTo   = STATES.arrow
@@ -267,7 +315,8 @@ export default defineComponent({
         onToggle = !!el?.closest?.(FX_SELECTOR)
         const clickable = !!el?.closest?.(CLICKABLE_SELECTOR)
         const newMode =
-            clickable && !el.closest(OWN_HOVER_SELECTOR) ? 'dot'
+            el?.closest?.(PLUS_SELECTOR) ? 'plus'
+          : clickable && !el.closest(OWN_HOVER_SELECTOR) ? 'dot'
           : !clickable && el?.closest?.(TEXT_SELECTOR)
               && !el.closest('.about-shrink-btn, .nav-pills, .cv-wrap, .cc-outer') ? 'beam'
           : 'arrow'

@@ -143,6 +143,7 @@
 .agentic-ds-card      { --card-enter-delay: 0.42s; }
 .ds-card              { --card-enter-delay: 0.48s; }
 .schedule-card        { --card-enter-delay: 0.54s; }
+.foundry-inspect-card { --card-enter-delay: 0.57s; }
 .ds-quote-card        { --card-enter-delay: 0.6s;  }
 .ux-quote-card        { --card-enter-delay: 0.66s; }
 .alexa-card           { --card-enter-delay: 0.72s; }
