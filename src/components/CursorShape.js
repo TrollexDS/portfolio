@@ -3,22 +3,37 @@ import { isLazy } from '../lazyMode.js'
 
 const TEXT_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, span, a, li, label, td, th, blockquote'
 
-// Clickable things get the dot, and never the I-beam, even when the
+// Clickable things keep the arrow, and never get the I-beam, even when the
 // pointer is over their text (a card title, a link label). Whole bento
 // cards count: they open on click.
 const CLICKABLE_SELECTOR = 'a[href], button:not(:disabled), [role="button"], select, summary, .bento-card'
-// Clickable, but they draw their own hover: the nav's ghost pill, and the
-// scroll toggle's ghosts/ticks (which are drawn from the arrow).
-const OWN_HOVER_SELECTOR = '.nav-pills, .lazy-toggle:not(.theme-toggle)'
 // Asks for the plus: pointing here picks something out (the Inspect demo).
 const PLUS_SELECTOR = '[data-cursor="plus"]'
+
+/* ── Seasonal hat ───────────────────────────────────────────
+   A Santa hat rides the arrow's back edge and perches on top of
+   the I-beam. It leans against the pointer's movement and springs
+   back past upright when it stops. Shown 1 Dec – 6 Jan; ?hat=1 or
+   ?hat=0 in the URL forces it on or off to test.
+─────────────────────────────────────────────────────────── */
+const HAT_ON = (() => {
+  if (typeof location === 'undefined') return false
+  const q = new URLSearchParams(location.search).get('hat')
+  if (q !== null) return q !== '0'
+  const d = new Date()
+  return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6)
+})()
+const HAT_LEAN_PER_SPEED = 0.02   // degrees of lean per px/s of pointer speed
+const HAT_LEAN_MAX       = 24     // degrees
+const HAT_STIFFNESS      = 180    // spring back toward the target lean
+const HAT_DAMPING        = 11     // low enough to overshoot once or twice
 
 /* ── Shape definitions ──────────────────────────────────────
    Each shape = { start: [x,y], segs: [[cp1x,cp1y, cp2x,cp2y, ex,ey], …] }
    Drawn in 8 cubic-bézier segments, then each split in two
    (halve), so every shape has the 16 the plus needs and every
    vertex has a partner to lerp to.
-   ViewBox: 0 0 28 30  →  rendered at 17 × 18 px.
+   ViewBox: 0 0 28 30  →  rendered at PX per unit (20 × 21.4 px).
 ─────────────────────────────────────────────────────────── */
 
 // Arrow — original path with L commands promoted to cubics
@@ -50,29 +65,6 @@ const BEAM = {
     [0.00,  1.45,  0.90,  1.00,   2.00,  1.00],   // top-left corner → close
   ],
 }
-
-// Dot — a circle in 8 x 45° arcs, starting top-left and running clockwise
-// like the arrow (which starts at its tip), so each arc meets the arrow
-// segment nearest it and the morph doesn't twist.
-const DOT_R  = 13          // viewBox units (≈ 16 px across as drawn; 13.25 is the most that fits the 28 × 30 box with its stroke)
-const DOT_CX = 14
-const DOT_CY = 15
-const DOT = (() => {
-  const k  = 4 / 3 * Math.tan(Math.PI / 16)   // 45° arc → cubic handle length
-  const pt = a => [DOT_CX + DOT_R * Math.cos(a), DOT_CY + DOT_R * Math.sin(a)]
-  const a0 = -3 * Math.PI / 4
-  const segs = []
-  for (let i = 0; i < 8; i++) {
-    const a = a0 + i * Math.PI / 4, b = a + Math.PI / 4
-    const [x0, y0] = pt(a), [x1, y1] = pt(b)
-    segs.push([
-      x0 - k * DOT_R * Math.sin(a), y0 + k * DOT_R * Math.cos(a),
-      x1 + k * DOT_R * Math.sin(b), y1 - k * DOT_R * Math.cos(b),
-      x1, y1,
-    ])
-  }
-  return { start: pt(a0), segs }
-})()
 
 // Plus — two rounded bars, as 16 segments clockwise from the top bar's
 // top-left: each end is two quarter arcs, each side a straight cubic.
@@ -118,14 +110,14 @@ function halve({ start, segs }) {
 
 /* ── Hotspot offsets (px) ───────────────────────────────────
    Arrow tip  ≈ (1, 2)  in viewBox → basically (0, 0) in px
-   Beam centre ≈ (2, 15) in viewBox → needs ≈ (−1.2, −9) px
+   Beam centre ≈ (2, 15) in viewBox → shifted up and left by that × PX
 ────────────────────────────────────────────────────────── */
+const PX           = 20 / 28   // px per viewBox unit: the cursor's drawn size (was 17 / 28)
 const ARROW_OFFSET = [0, 0]
-const BEAM_OFFSET  = [-1.2, -9]
-const DOT_OFFSET   = [-DOT_CX * 17 / 28, -DOT_CY * 18 / 30]   // centre on the pointer
-const PLUS_OFFSET  = DOT_OFFSET                               // the plus shares the dot's centre
+const BEAM_OFFSET  = [-2 * PX, -15 * PX]    // centre of the beam on the pointer
+const PLUS_OFFSET  = [-14 * PX, -15 * PX]   // centre on the pointer
 
-const ARROW_SCALE  = 17 / 28   // viewBox units → px, as the cursor is drawn
+const ARROW_SCALE  = PX        // viewBox units → px, as the cursor is drawn
 
 /* ── Over the scroll toggle ─────────────────────────────────
    The cursor demonstrates the mode it is in, without moving:
@@ -144,10 +136,7 @@ const SVG_NS        = 'http://www.w3.org/2000/svg'
 
 const ARROW_STROKE = 2
 const BEAM_STROKE  = 1.2
-const DOT_STROKE   = 1.5
 const PLUS_STROKE  = 1.5
-// The dot sits on top of what it points at, so it's see-through
-const DOT_FILL_OPACITY = 0.55
 const DURATION     = 200  // ms
 const LERP_POS     = 0.25 // responsive but still smooth (overridden to 1.0 when lazy off)
 
@@ -174,11 +163,14 @@ function buildPath(a, b, t) {
    Everything the morph tweens, per state, as one flat object, so a
    change of target can start from whatever is drawn mid-morph.
 ─────────────────────────────────────────────────────────── */
+// hat: [x, y, rotation°, scale, opacity] in the cursor's viewBox units.
+// The hat is drawn larger than the cursor's own scale so it reads at
+// cursor size; on the arrow it sits far enough back that the brim clears the tip.
+const HAT_SCALE = 1.5
 const STATES = {
-  arrow: { shape: halve(ARROW), offset: ARROW_OFFSET, stroke: ARROW_STROKE, fill: 1 },
-  beam:  { shape: halve(BEAM),  offset: BEAM_OFFSET,  stroke: BEAM_STROKE,  fill: 1 },
-  dot:   { shape: halve(DOT),   offset: DOT_OFFSET,   stroke: DOT_STROKE,   fill: DOT_FILL_OPACITY },
-  plus:  { shape: PLUS,         offset: PLUS_OFFSET,  stroke: PLUS_STROKE,  fill: 1 },
+  arrow: { shape: halve(ARROW), offset: ARROW_OFFSET, stroke: ARROW_STROKE, fill: 1, hat: [16.2, 7.3, 28, HAT_SCALE, 1] },
+  beam:  { shape: halve(BEAM),  offset: BEAM_OFFSET,  stroke: BEAM_STROKE,  fill: 1, hat: [2, 0.6, -6, HAT_SCALE, 1] },
+  plus:  { shape: PLUS,         offset: PLUS_OFFSET,  stroke: PLUS_STROKE,  fill: 1, hat: [14, 15, 0, HAT_SCALE * 0.6, 0] },
 }
 
 function mixState(a, b, t) {
@@ -190,6 +182,7 @@ function mixState(a, b, t) {
     offset: [lerp(a.offset[0], b.offset[0], t), lerp(a.offset[1], b.offset[1], t)],
     stroke: lerp(a.stroke, b.stroke, t),
     fill:   lerp(a.fill, b.fill, t),
+    hat:    a.hat.map((v, i) => lerp(v, b.hat[i], t)),
   }
 }
 
@@ -208,7 +201,7 @@ export default defineComponent({
     const visible = ref(false)
 
     // Morph state (all mutated inside rAF — not reactive on purpose)
-    let mode     = 'arrow' // 'arrow' | 'beam' | 'dot' | 'plus'
+    let mode     = 'arrow' // 'arrow' | 'beam' | 'plus'
     let shown    = STATES.arrow   // what's drawn now (may be mid-morph)
     let animFrom = STATES.arrow
     let animTo   = STATES.arrow
@@ -219,6 +212,10 @@ export default defineComponent({
     // Direct DOM refs (bypass Vue reactivity for 60 fps perf)
     let svgEl  = null
     let pathEl = null
+    let hatEl  = null
+
+    // The hat's lean: a spring chasing a target set by pointer speed
+    let lean = 0, leanV = 0, prevX = 0, lastT = 0
 
     // The over-the-toggle drawing (see FX_SELECTOR)
     let fxGhosts = null      // <g> the ghosts go in
@@ -277,6 +274,7 @@ export default defineComponent({
         // Snap smoothed position to avoid lerping in from off-screen
         sx.value = rawX
         sy.value = rawY
+        prevX = rawX
         visible.value = true
       }
       isNavPill = !!e.target?.closest?.('.nav-pills')
@@ -316,7 +314,6 @@ export default defineComponent({
         const clickable = !!el?.closest?.(CLICKABLE_SELECTOR)
         const newMode =
             el?.closest?.(PLUS_SELECTOR) ? 'plus'
-          : clickable && !el.closest(OWN_HOVER_SELECTOR) ? 'dot'
           : !clickable && el?.closest?.(TEXT_SELECTOR)
               && !el.closest('.about-shrink-btn, .nav-pills, .cv-wrap, .cc-outer') ? 'beam'
           : 'arrow'
@@ -334,6 +331,29 @@ export default defineComponent({
         shown = raw >= 1 ? animTo : mixState(animFrom, animTo, easeInOut(raw))
         if (raw >= 1) animStart = null
         dirty = true
+      }
+
+      // Hat lean: from how fast the drawn cursor is moving (none in instant mode)
+      let hatMoved = false
+      const dt = lastT ? Math.min((now - lastT) / 1000, 0.05) : 0
+      lastT = now
+      if (hatEl && dt > 0) {
+        const vx = (sx.value - prevX) / dt
+        prevX = sx.value
+        const target = isLazy.value && visible.value
+          ? Math.max(-HAT_LEAN_MAX, Math.min(HAT_LEAN_MAX, -vx * HAT_LEAN_PER_SPEED))
+          : 0
+        if (lean !== 0 || leanV !== 0 || target !== 0) {
+          leanV += (HAT_STIFFNESS * (target - lean) - HAT_DAMPING * leanV) * dt
+          lean  += leanV * dt
+          if (target === 0 && Math.abs(lean) < 0.05 && Math.abs(leanV) < 0.05) { lean = 0; leanV = 0 }
+          hatMoved = true
+        }
+      }
+      if (hatEl && (dirty || hatMoved)) {
+        const [hx, hy, hr, hs, ho] = shown.hat
+        hatEl.setAttribute('transform', `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${(hr + lean).toFixed(2)}) scale(${hs.toFixed(3)})`)
+        hatEl.setAttribute('opacity', ho.toFixed(2))
       }
 
       if (svgEl && pathEl && dirty) {
@@ -373,6 +393,11 @@ export default defineComponent({
         pathEl.setAttribute('d', buildPath(ARROW, BEAM, 0))
       }
       arrowD   = buildPath(ARROW, BEAM, 0)
+      hatEl    = document.getElementById('cs-hat')
+      if (hatEl) {
+        const [hx, hy, hr, hs] = STATES.arrow.hat
+        hatEl.setAttribute('transform', `translate(${hx} ${hy}) rotate(${hr}) scale(${hs})`)
+      }
       fxGhosts = document.getElementById('cs-fx-ghosts')
       fxTicks  = document.getElementById('cs-fx-ticks')
 
@@ -399,11 +424,12 @@ export default defineComponent({
       }, [
         h('svg', {
           id: 'cs-svg',
-          width: 17,
-          height: 18,
+          width: 28 * PX,
+          height: 30 * PX,
           viewBox: '0 0 28 30',
           fill: 'none',
           xmlns: 'http://www.w3.org/2000/svg',
+          style: HAT_ON ? 'overflow:visible' : undefined,
         }, [
           h('defs', null, [
             h('filter', { id: 'cs-shadow', x: '-20%', y: '-20%', width: '140%', height: '140%' }, [
@@ -417,6 +443,12 @@ export default defineComponent({
             'stroke-width': ARROW_STROKE,
             filter: 'url(#cs-shadow)',
           }),
+          // seasonal hat; its transform is written in tick()
+          HAT_ON ? h('g', { id: 'cs-hat', filter: 'url(#cs-shadow)' }, [
+            h('path', { d: 'M-6 0Q-4.5 -10.5 5.5 -12.5Q2 -6 6 0Z', fill: '#D2382D', stroke: 'white', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }),
+            h('circle', { cx: 6.2, cy: -12.6, r: 2.3, fill: 'white', stroke: '#333333', 'stroke-width': 0.9 }),
+            h('rect', { x: -7.6, y: -2.2, width: 15.2, height: 4.4, rx: 2.2, fill: 'white', stroke: '#333333', 'stroke-width': 0.9 }),
+          ]) : null,
         ]),
         // the over-the-toggle drawing, around the tip (CSS: .cs-fx)
         h('svg', {
