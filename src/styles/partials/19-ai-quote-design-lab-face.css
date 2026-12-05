@@ -747,6 +747,14 @@
    a tab; the front is the flap, hinged at its bottom edge, tilted open
    towards you while the screens go in and laid flat to close. Both
    layers make the same trip into the archive. */
+/* Stacking: the archive at the bottom, then the folder's back, the
+   screens, and the folder's flap on top - so the screens go in between
+   the two layers, and the archive's rows pass under the folder, never
+   through it. */
+.rdlv-folder--back  { z-index: 1; }
+.rdlv-stage         { z-index: 2; }
+.rdlv-folder--front { z-index: 2; }   /* after the stage in the DOM, so above it */
+
 .rdlv-folder {
   position: absolute;
   left: calc(50% - 15cqmin);
@@ -771,7 +779,7 @@
 
 .rdlv-folder-back {
   top: 3cqmin;
-  background: rgba(71, 0, 163, 0.16);
+  background: #E2D6F0;   /* the brand purple at 16% on white, made solid: nothing behind shows through */
 }
 /* the tab */
 .rdlv-folder-back::before {
@@ -782,7 +790,7 @@
   width: 36%;
   height: 4cqmin;
   border-radius: 1.4cqmin 1.4cqmin 0 0;
-  background: rgba(71, 0, 163, 0.16);
+  background: #E2D6F0;
 }
 
 .rdlv-folder-front {
@@ -893,16 +901,55 @@
   left: 0;
   right: 0;
   bottom: 5.5%;
-  text-align: center;
-  font-family: var(--font-family-primary);
-  font-size: 2.2cqmin;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(31, 28, 43, 0.55);
+  display: flex;
+  justify-content: center;
   opacity: 0;
   transition: opacity 0.5s ease 0.2s;
   z-index: 3;
+}
+
+/* Foundry's lockup, as its header draws it (the Rayo Labs brand package's
+   lockup.css), scaled to the face: mark, then RAYO LABS over the name. */
+.rdl-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqmin;
+}
+
+.rdl-lockup-mark {
+  display: block;
+  width: 5.6cqmin;
+  height: auto;
+  flex: none;
+}
+
+.rdl-lockup-node { fill: #4700A3; }
+
+.rdl-lockup-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15cqmin;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.rdl-lockup-eyebrow {
+  font-family: 'JetBrains Mono', var(--font-family-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 1.35cqmin;
+  line-height: 1.22;
+  letter-spacing: 0.12em;
+  color: #4700A3;
+}
+
+.rdl-lockup-name {
+  font-family: var(--font-family-system);
+  font-weight: 700;
+  font-size: 2.9cqmin;
+  line-height: 1.125;
+  letter-spacing: -0.015em;
+  color: #4700A3;
 }
 
 .rdlv:not([data-phase='done']) .rdlv-label { opacity: 1; }
@@ -982,7 +1029,7 @@
 [data-theme="dark"] .rdlv-alert .rdlv-l2 { background: rgba(255, 107, 125, 0.30); }
 
 [data-theme="dark"] .rdlv-stem { background: rgba(160, 150, 255, 0.38); }
-[data-theme="dark"] .rdlv-folder-back, [data-theme="dark"] .rdlv-folder-back::before { background: rgba(160, 150, 255, 0.22); }
+[data-theme="dark"] .rdlv-folder-back, [data-theme="dark"] .rdlv-folder-back::before { background: #3A3558; }   /* lavender at 22% on the dark card, made solid */
 [data-theme="dark"] .rdlv-folder-front { background: #1A1726; box-shadow: inset 0 0 0 1px rgba(160, 150, 255, 0.2), 0 6px 16px -4px rgba(0, 0, 0, 0.55); }
 [data-theme="dark"] .rdlv-folder-front::after { background: rgba(160, 150, 255, 0.5); }
 [data-theme="dark"] .rdlv-aglyph-back, [data-theme="dark"] .rdlv-aglyph-back::before { background: rgba(248, 247, 252, 0.18); }
@@ -1003,4 +1050,6 @@
 [data-theme="dark"] .rdlv-offline b { background: rgba(242, 181, 68, 0.6); }
 [data-theme="dark"] .rdlv-spinner i { border-color: rgba(125, 166, 255, 0.22); border-top-color: var(--rdlv-info); }
 
-[data-theme="dark"] .rdlv-label { color: rgba(248, 247, 252, 0.55); }
+[data-theme="dark"] .rdl-lockup-node,
+[data-theme="dark"] .rdl-lockup-eyebrow,
+[data-theme="dark"] .rdl-lockup-name { color: #C9C0FF; fill: #C9C0FF; }

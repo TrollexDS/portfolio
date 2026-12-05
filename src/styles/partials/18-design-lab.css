@@ -105,10 +105,10 @@
 }
 
 /* ── Cover diagram: the anatomy of one exploration ─────────────────
-   The harness as the lab draws it now: the options bar over the frame,
-   the Option menu open with the bet beside the list, the notes under
-   About. Drawn in the Bauer AI design system's light values like the
-   bet switcher below, and light in both themes for the same reason. */
+   The harness as Foundry draws it now: the bar over the frame, the
+   Details column with the bet and the notes, the screen under test.
+   In the Bauer AI design system's values, light and dark (dark rules
+   at the end of this file). */
 .rdl-fig--cover {
   background-color: #F8F7FC;
   background-image:
@@ -117,41 +117,27 @@
   border-color: rgba(71, 0, 163, 0.08);
 }
 
-.rdl-anat { display: flex; flex-direction: column; gap: 12px; }
+.rdl-anat { display: flex; flex-direction: column; gap: 14px; }
 
-/* the bar */
+/* the bar: Foundry's floating pill, chips at 40px in Bauer's values */
 .rdl-anat-bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(71, 0, 163, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 6px 16px -4px rgba(42, 10, 94, 0.10), 0 1px 3px 0 rgba(42, 10, 94, 0.05);
-}
-
-.rdl-anat-help {
-  flex: 0 0 auto;
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  border: 1px solid rgba(71, 0, 163, 0.22);
-  background: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: var(--text-3xs);
-  font-weight: var(--weight-semibold);
-  color: #4700A3;
-  margin-right: 4px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 20px 48px -12px rgba(42, 10, 94, 0.18), 0 2px 6px 0 rgba(42, 10, 94, 0.06);
 }
 
 .rdl-anat-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  height: 34px;
+  padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(71, 0, 163, 0.10);
+  border: 1px solid #E4E1EF;
   background: #FFFFFF;
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
@@ -159,15 +145,19 @@
   white-space: nowrap;
 }
 
+/* Details, open: filled brand purple */
 .rdl-anat-chip--on {
   background: #4700A3;
   border-color: #4700A3;
   color: #FFFFFF;
 }
 
+/* the option chip: the picked option in bold brand purple */
+.rdl-anat-chip--option { color: #4700A3; font-weight: var(--weight-bold); }
+
 .rdl-anat-chip-key { font-weight: var(--weight-bold); }
 .rdl-anat-chip-sep { opacity: 0.7; }
-.rdl-anat-chip-name { color: #645F75; font-weight: var(--weight-regular); margin-right: 2px; }
+.rdl-anat-chip-name { color: #635D7A; font-weight: var(--weight-regular); margin-left: 2px; }
 
 .rdl-anat-chev {
   width: 6px; height: 6px;
@@ -178,13 +168,45 @@
   opacity: 0.8;
 }
 
-.rdl-anat-view { margin-left: auto; display: inline-flex; gap: 6px; }
+/* two small glyphs: the Details panel, the Options sliders */
+.rdl-anat-glyph {
+  position: relative;
+  display: block;
+  width: 13px; height: 12px;
+  flex: 0 0 auto;
+}
+.rdl-anat-glyph--panel { border: 1.5px solid currentColor; border-radius: 3px; }
+.rdl-anat-glyph--panel::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: 0; bottom: 0;
+  border-left: 1.5px solid currentColor;
+}
+.rdl-anat-glyph--sliders {
+  background:
+    linear-gradient(currentColor, currentColor) 0 2px / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 8px / 100% 1.5px no-repeat;
+}
+.rdl-anat-glyph--sliders::before,
+.rdl-anat-glyph--sliders::after {
+  content: '';
+  position: absolute;
+  width: 3px; height: 5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.rdl-anat-glyph--sliders::before { left: 8px; top: 0; }
+.rdl-anat-glyph--sliders::after  { left: 2px; top: 6px; }
+
+.rdl-anat-rule { width: 1px; height: 22px; background: #E4E1EF; margin: 0 2px; }
+
+.rdl-anat-view { display: inline-flex; gap: 6px; }
 
 .rdl-anat-ico {
   display: block;
-  width: 28px; height: 28px;
+  width: 34px; height: 34px;
   border-radius: 999px;
-  border: 1px solid rgba(71, 0, 163, 0.10);
+  border: 1px solid #E4E1EF;
   background: #FFFFFF;
   position: relative;
 }
@@ -210,68 +232,55 @@
   box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px rgba(31, 28, 43, 0.35);
 }
 
-/* the stage */
+/* the stage: the Details column beside the screen */
 .rdl-anat-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
   align-items: start;
 }
 
-.rdl-anat-menu {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(71, 0, 163, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 6px 16px -4px rgba(42, 10, 94, 0.10), 0 1px 3px 0 rgba(42, 10, 94, 0.05);
-  margin-left: 32px;
-}
+.rdl-anat-details { display: flex; flex-direction: column; gap: 10px; }
 
-.rdl-anat-menu-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px 12px 12px;
-  border-right: 1px solid #E4E1EF;
-}
-
-.rdl-anat-menu-bet {
+/* a Details card: white glass, 32px corners scaled down, lifted */
+.rdl-anat-card {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 14px 32px -12px rgba(42, 10, 94, 0.16), 0 2px 6px 0 rgba(42, 10, 94, 0.05);
 }
 
-/* the lab's list heading: small, medium, muted */
+.rdl-anat-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: #4700A3;
+  letter-spacing: -0.01em;
+}
+
+/* Foundry's card label: 12 bold, tracked caps, muted */
 .rdl-anat-label {
   font-size: var(--text-3xs);
-  font-weight: var(--weight-medium);
-  color: #645F75;
-  margin-bottom: 2px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #635D7A;
 }
 
-.rdl-anat-label--bet { color: #4700A3; font-weight: var(--weight-semibold); }
+.rdl-anat-label--gap { margin-top: 6px; }
 
-.rdl-anat-item {
-  position: relative;
-  padding: 3px 8px 3px 20px;
-  border-radius: 6px;
-  font-size: var(--text-xs);
+.rdl-anat-bet {
+  font-size: var(--text-2xs);
+  line-height: 1.5;
+  color: #635D7A;
+}
+.rdl-anat .rdl-anat-bet strong {
   color: #1F1C2B;
-}
-
-.rdl-anat-item--on { font-weight: var(--weight-semibold); color: #4700A3; }
-
-.rdl-anat-item--on::before {
-  content: '';
-  position: absolute;
-  left: 6px; top: 50%;
-  width: 5px; height: 9px;
-  transform: translateY(-62%) rotate(45deg);
-  border-right: 1.5px solid #4700A3;
-  border-bottom: 1.5px solid #4700A3;
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  font-weight: var(--weight-bold);
 }
 
 .rdl-anat-line {
@@ -286,10 +295,10 @@
 .rdl-anat-phone {
   justify-self: center;
   width: 100%;
-  max-width: 132px;
-  min-height: 190px;
+  max-width: 150px;
+  min-height: 250px;
   border: 2px dashed rgba(71, 0, 163, 0.22);
-  border-radius: 20px;
+  border-radius: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -300,37 +309,18 @@
 .rdl-anat-phone-note {
   font-size: var(--text-2xs);
   text-align: center;
-  color: #645F75;
+  color: #635D7A;
   line-height: 1.5;
 }
 
-/* the notes */
-.rdl-anat-notes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.rdl-anat-note {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(71, 0, 163, 0.08);
-}
-
 @media (max-width: 720px) {
-  .rdl-anat-bar { padding: 6px 8px; gap: 6px; }
-  .rdl-anat-help { width: 22px; height: 22px; margin-right: 0; }
-  .rdl-anat-chip { padding: 5px 10px; font-size: var(--text-2xs); }
+  .rdl-anat-bar { padding: 6px; gap: 6px; }
+  .rdl-anat-chip { height: 30px; padding: 0 10px; font-size: var(--text-2xs); }
   .rdl-anat-chip-name,
+  .rdl-anat-rule,
   .rdl-anat-view { display: none; }
   .rdl-anat-stage { grid-template-columns: 1fr; }
-  .rdl-anat-menu { margin-left: 0; }
-  .rdl-anat-phone { min-height: 120px; }
-  .rdl-anat-notes { grid-template-columns: 1fr; }
+  .rdl-anat-phone { min-height: 120px; max-width: none; }
 }
 
 /* ── Gap → token loop ────────────────────────────────────────────── */
@@ -379,12 +369,13 @@
   flex: 0 0 auto;
 }
 
-/* ── Bet switcher: the lab's options panel, quoted ─────────────────
-   Drawn the way the lab draws it now: the Bauer AI design system's
-   light canvas and aurora, white glass panes with a hairline and the
-   glass elevation, brand purple for the selected option. Light in both
-   of the portfolio's themes, because it is a piece of the lab quoted
-   inside the case study, not part of the page.                        */
+/* ── Bet switcher and state walk: Foundry's controls, quoted ───────
+   Drawn the way Foundry draws them now, in the Bauer AI design system's
+   light values: the canvas and aurora, white glass with Bauer's lift,
+   brand purple for what's picked, and Foundry's own dark at the end of
+   this file.
+     - the bet switcher is the option menu that drops from the bar
+     - the state walk is the Options panel, with a Details card beside */
 .rdl-lab {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -400,97 +391,212 @@
   border: 1px solid rgba(71, 0, 163, 0.08);
 }
 
-.rdl-lab-rail,
-.rdl-lab-note {
-  padding: 18px;
+.rdl-lab--menu { grid-template-columns: 1fr; gap: 10px; }
+
+.rdl-lab-bar {
+  display: flex;
+  gap: 8px;
+  justify-self: start;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 20px 48px -12px rgba(42, 10, 94, 0.18), 0 2px 6px 0 rgba(42, 10, 94, 0.06);
+}
+
+/* the dropped menu: one glass sheet, the list and the bet in two columns */
+.rdl-lab-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(71, 0, 163, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 6px 16px -4px rgba(42, 10, 94, 0.10), 0 1px 3px 0 rgba(42, 10, 94, 0.05);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(71, 0, 163, 0.06);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 20px 48px -12px rgba(42, 10, 94, 0.18), 0 2px 6px 0 rgba(42, 10, 94, 0.06);
+}
+
+.rdl-lab-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 6px 10px;
+  border-right: 1px solid #E4E1EF;
+}
+
+.rdl-lab-rail,
+.rdl-lab-note--card {
+  padding: 20px 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.60), 0 20px 48px -12px rgba(42, 10, 94, 0.18), 0 2px 6px 0 rgba(42, 10, 94, 0.06);
 }
 
 .rdl-lab-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  gap: 2px;
   margin-bottom: 18px;
 }
 
 .rdl-lab-title {
   font-size: var(--text-md);
   font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
   color: #4700A3;
 }
 
-.rdl-lab-help {
-  flex: 0 0 auto;
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  border: 1px solid rgba(71, 0, 163, 0.22);
-  background: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: var(--text-2xs);
-  color: #4700A3;
-}
+.rdl-lab-sub { font-size: var(--text-2xs); color: #635D7A; }
 
-/* The lab's list heading: 12 medium, muted, never tracked caps. */
+/* the menu's list heading: 12 medium, muted, never tracked caps */
 .rdl-lab-group {
   display: block;
-  margin-bottom: 10px;
+  padding: 4px 8px 6px;
   font-size: var(--text-2xs);
   font-weight: var(--weight-medium);
-  color: #645F75;
+  color: #635D7A;
 }
 
-.rdl-lab-opts { display: flex; flex-direction: column; gap: 8px; }
+.rdl-lab-group--strong { padding: 0 0 8px; font-weight: var(--weight-bold); color: #1F1C2B; }
 
+.rdl-lab-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 32px;
+  font-size: var(--text-sm);
+  color: #1F1C2B;
+}
+
+.rdl-lab-all-ico {
+  width: 9px; height: 13px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  box-shadow: -4px 0 0 -2.5px currentColor, 4px 0 0 -2.5px currentColor;
+  margin: 0 3px;
+}
+
+.rdl-lab-all-note { font-size: var(--text-2xs); color: #635D7A; }
+
+.rdl-lab-sep { height: 1px; margin: 4px -6px; background: #E4E1EF; }
+
+.rdl-lab-opts { display: flex; flex-direction: column; }
+
+/* a menu item: the check sits in the gutter, nothing is filled */
 .rdl-lab-opt {
+  position: relative;
   width: 100%;
-  padding: 11px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(71, 0, 163, 0.08);
-  background: #FFFFFF;
+  padding: 8px 8px 8px 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   cursor: pointer;
   font: inherit;
   font-size: var(--text-sm);
   text-align: left;
   color: #1F1C2B;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background 0.15s ease;
 }
 
-.rdl-lab-opt:not(.rdl-lab-opt--on):hover { background: #E1DCFF; border-color: transparent; }
+.rdl-lab-opt:hover { background: #F1EFF8; }
 
-.rdl-lab-opt--on {
-  background: #4700A3;
-  border-color: #4700A3;
-  color: #FFFFFF;
-  font-weight: var(--weight-semibold);
+.rdl-lab-opt--on::before {
+  content: '';
+  position: absolute;
+  left: 13px; top: 50%;
+  width: 5px; height: 10px;
+  transform: translateY(-62%) rotate(45deg);
+  border-right: 1.75px solid #4700A3;
+  border-bottom: 1.75px solid #4700A3;
 }
 
-/* The two branch states are outlined rather than indented — they sit in
-   the same list, but they are visibly not part of the main line. */
-.rdl-lab-opt--branch {
-  border-color: #4700A3;
+/* the Options panel's radio list */
+.rdl-lab-radios { display: flex; flex-direction: column; gap: 2px; }
+
+.rdl-lab-radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  color: #1F1C2B;
+}
+
+.rdl-lab-radio-dot {
+  flex: 0 0 auto;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #C9C4DA;
+  background: #FFFFFF;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rdl-lab-radio:hover .rdl-lab-radio-dot { border-color: #4700A3; }
+
+.rdl-lab-radio--on .rdl-lab-radio-dot {
+  border: 6px solid #4700A3;
+  box-shadow: 0 0 0 3px rgba(71, 0, 163, 0.14);
+}
+
+.rdl-lab-branch {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--text-3xs);
+  font-weight: var(--weight-medium);
+  background: #F1EFF8;
+  color: #4700A3;
 }
 
 .rdl-lab-foot {
   margin: 16px 0 0;
   font-size: var(--text-2xs);
   line-height: 1.6;
-  color: #645F75;
+  color: #635D7A;
 }
 
-.rdl-lab-note { display: flex; flex-direction: column; gap: 12px; }
+.rdl-lab-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.rdl-lab-note--card { padding: 20px 22px; }
+
+.rdl-lab-note-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  align-self: stretch;
+}
+
+.rdl-lab-note-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+  color: #4700A3;
+}
 
 .rdl-lab-note-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-size: var(--text-2xs);
   font-weight: var(--weight-medium);
-  color: #645F75;
+  color: #635D7A;
+  white-space: nowrap;
+}
+
+/* the Details card's label: 12 bold tracked caps */
+.rdl-lab-card-label {
+  font-size: var(--text-3xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #635D7A;
 }
 
 .rdl-lab-flag {
@@ -516,6 +622,9 @@
 
 @media (max-width: 720px) {
   .rdl-lab { grid-template-columns: 1fr; padding: 14px; }
+  .rdl-lab-menu { grid-template-columns: 1fr; }
+  .rdl-lab-list { border-right: 0; border-bottom: 1px solid #E4E1EF; }
+  .rdl-lab-bar .rdl-anat-chip:not(.rdl-anat-chip--option) { display: none; }
 }
 
 /* ── Component contract, as a file in an editor ──────────────────────
@@ -967,50 +1076,57 @@
   border-color: rgba(160, 150, 255, 0.16);
 }
 
-/* ── Anatomy ──────────────────────────────────────────────────────── */
+/* ── Anatomy, bet switcher and state walk ──────────────────────────
+   Foundry's own dark: glass on the night canvas, lavender for what's
+   picked. */
 [data-theme="dark"] .rdl-anat-bar,
-[data-theme="dark"] .rdl-anat-menu,
-[data-theme="dark"] .rdl-anat-note {
-  background: rgba(0, 0, 0, 0.30);
-  border-color: rgba(160, 150, 255, 0.16);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.10), 0 6px 16px -4px rgba(0, 0, 0, 0.55), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
+[data-theme="dark"] .rdl-anat-card,
+[data-theme="dark"] .rdl-lab-bar,
+[data-theme="dark"] .rdl-lab-menu,
+[data-theme="dark"] .rdl-lab-rail,
+[data-theme="dark"] .rdl-lab-note--card {
+  background: rgba(31, 28, 43, 0.72);
+  border-color: rgba(160, 150, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 20px 48px -12px rgba(0, 0, 0, 0.60), 0 2px 6px 0 rgba(0, 0, 0, 0.30);
 }
-[data-theme="dark"] .rdl-anat-help { background: transparent; border-color: rgba(160, 150, 255, 0.30); color: #E1DCFF; }
-[data-theme="dark"] .rdl-anat-chip { background: rgba(255, 255, 255, 0.06); border-color: rgba(160, 150, 255, 0.16); color: #F8F7FC; }
-[data-theme="dark"] .rdl-anat-chip--on { background: #E1DCFF; border-color: #E1DCFF; color: #4700A3; }
+[data-theme="dark"] .rdl-anat-chip,
+[data-theme="dark"] .rdl-anat-ico { background: rgba(255, 255, 255, 0.04); border-color: rgba(160, 150, 255, 0.16); color: #F8F7FC; }
+[data-theme="dark"] .rdl-anat-chip--on { background: #A096FF; border-color: #A096FF; color: #14121C; }
+[data-theme="dark"] .rdl-anat-chip--option { color: #C9C0FF; }
 [data-theme="dark"] .rdl-anat-chip-name { color: #A9A4BD; }
-[data-theme="dark"] .rdl-anat-ico { background: rgba(255, 255, 255, 0.06); border-color: rgba(160, 150, 255, 0.16); }
+[data-theme="dark"] .rdl-anat-rule { background: #4A455D; }
 [data-theme="dark"] .rdl-anat-ico--phone::after { border-color: #F8F7FC; }
 [data-theme="dark"] .rdl-anat-ico--sun::after { border-color: #F8F7FC; box-shadow: 0 0 0 2px #1F1C2B, 0 0 0 3px rgba(248, 247, 252, 0.4); }
-[data-theme="dark"] .rdl-anat-menu-list { border-right-color: #4A455D; }
-[data-theme="dark"] .rdl-anat-label { color: #A9A4BD; }
-[data-theme="dark"] .rdl-anat-label--bet { color: #E1DCFF; }
-[data-theme="dark"] .rdl-anat-item { color: #F8F7FC; }
-[data-theme="dark"] .rdl-anat-item--on { color: #E1DCFF; }
-[data-theme="dark"] .rdl-anat-item--on::before { border-color: #E1DCFF; }
-[data-theme="dark"] .rdl-anat-line { background: #4A455D; }
-[data-theme="dark"] .rdl-anat-phone { border-color: rgba(160, 150, 255, 0.35); background: rgba(255, 255, 255, 0.04); }
-[data-theme="dark"] .rdl-anat-phone-note { color: #A9A4BD; }
-
-/* ── Bet switcher / state walk ────────────────────────────────────── */
-[data-theme="dark"] .rdl-lab-rail,
-[data-theme="dark"] .rdl-lab-note {
-  background: rgba(0, 0, 0, 0.30);
-  border-color: rgba(160, 150, 255, 0.16);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.10), 0 6px 16px -4px rgba(0, 0, 0, 0.55), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
-}
-[data-theme="dark"] .rdl-lab-title { color: #E1DCFF; }
-[data-theme="dark"] .rdl-lab-help { background: transparent; border-color: rgba(160, 150, 255, 0.30); color: #E1DCFF; }
+[data-theme="dark"] .rdl-anat-title,
+[data-theme="dark"] .rdl-lab-title,
+[data-theme="dark"] .rdl-lab-note-title { color: #C9C0FF; }
+[data-theme="dark"] .rdl-anat-label,
+[data-theme="dark"] .rdl-anat-bet,
+[data-theme="dark"] .rdl-lab-card-label,
+[data-theme="dark"] .rdl-lab-sub,
 [data-theme="dark"] .rdl-lab-group,
+[data-theme="dark"] .rdl-lab-all-note,
 [data-theme="dark"] .rdl-lab-foot,
 [data-theme="dark"] .rdl-lab-note-label { color: #A9A4BD; }
-[data-theme="dark"] .rdl-lab-opt { background: rgba(255, 255, 255, 0.06); border-color: rgba(160, 150, 255, 0.16); color: #F8F7FC; }
-[data-theme="dark"] .rdl-lab-opt:not(.rdl-lab-opt--on):hover { background: rgba(255, 255, 255, 0.12); border-color: transparent; }
-[data-theme="dark"] .rdl-lab-opt--on { background: #E1DCFF; border-color: #E1DCFF; color: #4700A3; }
-[data-theme="dark"] .rdl-lab-opt--branch { border-color: #A096FF; }
+[data-theme="dark"] .rdl-anat .rdl-anat-bet strong,
+[data-theme="dark"] .rdl-lab-group--strong,
+[data-theme="dark"] .rdl-lab-all,
+[data-theme="dark"] .rdl-lab-opt,
+[data-theme="dark"] .rdl-lab-radio,
+[data-theme="dark"] .rdl-lab-note-text { color: #F8F7FC; }
+[data-theme="dark"] .rdl-anat-line,
+[data-theme="dark"] .rdl-lab-sep { background: #4A455D; }
+[data-theme="dark"] .rdl-lab-list { border-color: #4A455D; }
+[data-theme="dark"] .rdl-anat-phone { border-color: rgba(160, 150, 255, 0.35); background: rgba(255, 255, 255, 0.04); }
+[data-theme="dark"] .rdl-anat-phone-note { color: #A9A4BD; }
+[data-theme="dark"] .rdl-lab-opt:hover { background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .rdl-lab-opt--on::before { border-color: #C9C0FF; }
+[data-theme="dark"] .rdl-lab-radio-dot { background: transparent; border-color: #635D7A; }
+[data-theme="dark"] .rdl-lab-radio:hover .rdl-lab-radio-dot { border-color: #A096FF; }
+[data-theme="dark"] .rdl-lab-radio--on .rdl-lab-radio-dot { border-color: #A096FF; box-shadow: 0 0 0 3px rgba(160, 150, 255, 0.20); }
+[data-theme="dark"] .rdl-lab-branch { background: rgba(160, 150, 255, 0.16); color: #C9C0FF; }
 [data-theme="dark"] .rdl-lab-flag { background: rgba(255, 255, 255, 0.10); color: #CFCBDD; }
 [data-theme="dark"] .rdl-lab-flag--rec { background: rgba(31, 209, 189, 0.16); color: #1FD1BD; }
-[data-theme="dark"] .rdl-lab-note-text { color: #F8F7FC; }
 
 /* ── Contract file ────────────────────────────────────────────────── */
 [data-theme="dark"] .rdl-file { background: #1F1C2B; border-color: rgba(160, 150, 255, 0.16); box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.55), 0 1px 3px 0 rgba(0, 0, 0, 0.30); }
@@ -1028,7 +1144,6 @@
 [data-theme="dark"] .rdl-md-em { color: #A096FF; }
 
 /* ── The drawn diagrams' accents ──────────────────────────────────── */
-[data-theme="dark"] .rdl-anat-pill--on { background: #E1DCFF; border-color: #E1DCFF; color: #4700A3; }
 [data-theme="dark"] .rdl-loop-node--done { border-color: #A096FF; box-shadow: 0 0 0 3px rgba(160, 150, 255, 0.16); }
 [data-theme="dark"] .rdl-loop-step,
 [data-theme="dark"] .rdl-flow-num { color: #E1DCFF; }

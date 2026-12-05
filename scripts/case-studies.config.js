@@ -139,13 +139,13 @@ const caseStudies = [
     card: 'RayoDesignLabCard',
     title: 'The Platform That Lets Our Whole Design Team Prototype with AI',
     description:
-      'The Rayo Design Lab - a platform where the whole design team briefs AI to build working prototypes inside the real Rayo components, tokens and rules, with no code required.',
+      'Rayo Labs Foundry - a platform where the whole design team briefs AI to build working prototypes inside the real Rayo components, tokens and rules, with no code required.',
     about:
       'A prototyping platform built on a React mirror of Rayo’s iOS design system, where any designer can brief AI to build working prototypes inside the real components and tokens.',
     datePublished: '2026-09-07',
-    dateModified:  '2026-10-21',
+    dateModified:  '2026-12-05',
     summary:
-      'Designing with AI on its own was a gamble, and even once it worked it only worked for me. The Rayo Design Lab is a platform where AI builds inside the real Rayo components and tokens, and where any designer on the team - no Terminal, no git, no code - can brief it, see several directions side by side in every state, and share the result. Faster to prototype, so more of us explore more of the options before we choose.',
+      'Designing with AI on its own was a gamble, and even once it worked it only worked for me. Rayo Labs Foundry is a platform where AI builds inside the real Rayo components and tokens, and where any designer on the team - no Terminal, no git, no code - can brief it, see several directions side by side in every state, and share the result. Faster to prototype, so more of us explore more of the options before we choose.',
   },
   {
     slug: 'foundry-inspect-mode',

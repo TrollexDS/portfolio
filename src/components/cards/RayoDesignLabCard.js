@@ -15,22 +15,22 @@ import InteractiveTag from '../InteractiveTag.js'
    handover and Offline listening, both cleared by Alex (Oct 2026).
    ───────────────────────────────────────────────────────────── */
 const HERO_SRC     = '/src/assets/images/rayo-design-lab/rdl-hero.svg'
-const IMG_SKILLS   = '/src/assets/images/rayo-design-lab/rayo-design-lab-skills.png'   // the Guide's Skills chapter: the table of commands
-const IMG_SKILLS_D = '/src/assets/images/rayo-design-lab/rayo-design-lab-skills-dark.png'
-const IMG_KEPT     = '/src/assets/images/rayo-design-lab/rayo-design-lab-offline-b.png'   // Offline listening, direction B: the show page with one toggle, the mini player paused
-const IMG_KEPT_D   = '/src/assets/images/rayo-design-lab/rayo-design-lab-offline-b-dark.png'
-const VID_PAGES    = '/src/assets/videos/rayo-design-lab-pages.mp4'
-const VID_PAGES_D  = '/src/assets/videos/rayo-design-lab-pages-dark.mp4'   // For you: iOS 26 → iOS 18 → Android → dark → Danish → iOS 26 → English → light, looping
-const IMG_HARNESS_V2     = '/src/assets/images/rayo-design-lab/rayo-design-lab-harness-v2.png'
-const IMG_HARNESS_V2_D   = '/src/assets/images/rayo-design-lab/rayo-design-lab-harness-v2-dark.png'
-const IMG_SKETCHES       = '/src/assets/images/rayo-design-lab/rayo-design-lab-sketches.png'
-const IMG_SKETCHES_D     = '/src/assets/images/rayo-design-lab/rayo-design-lab-sketches-dark.png'
-const IMG_GUIDE_BEFORE   = '/src/assets/images/rayo-design-lab/rayo-design-lab-guide-before.png'
-const IMG_GUIDE_AFTER    = '/src/assets/images/rayo-design-lab/rayo-design-lab-guide-after.png'
-const IMG_GUIDE_AFTER_D  = '/src/assets/images/rayo-design-lab/rayo-design-lab-guide-after-dark.png'
-const IMG_OPTIONS_BEFORE = '/src/assets/images/rayo-design-lab/rayo-design-lab-options-before.png'
-const VID_OPTIONS_AFTER  = '/src/assets/videos/rayo-design-lab-options-after.mp4'   // iPhone → iPad portrait → landscape → iPhone, looping
-const VID_OPTIONS_AFTER_D = '/src/assets/videos/rayo-design-lab-options-after-dark.mp4'
+const IMG_SKILLS   = '/src/assets/images/foundry/foundry-skills.png'   // the Guide's Skills chapter: the table of commands
+const IMG_SKILLS_D = '/src/assets/images/foundry/foundry-skills-dark.png'
+const IMG_WAITING   = '/src/assets/images/foundry/foundry-waiting-wifi.png'   // Offline listening, direction A, on mobile data: the download asks first (Later, on Wi-Fi)
+const IMG_WAITING_D = '/src/assets/images/foundry/foundry-waiting-wifi-dark.png'
+const VID_PAGES    = '/src/assets/videos/foundry-pages.mp4'
+const VID_PAGES_D  = '/src/assets/videos/foundry-pages-dark.mp4'   // For you: iOS 26 → iOS 18 → Android → dark → Danish → iOS 26 → English → light, looping
+const IMG_HARNESS_V2     = '/src/assets/images/foundry/foundry-harness-v2.png'
+const IMG_HARNESS_V2_D   = '/src/assets/images/foundry/foundry-harness-v2-dark.png'
+const IMG_SKETCHES       = '/src/assets/images/foundry/foundry-sketches.png'
+const IMG_SKETCHES_D     = '/src/assets/images/foundry/foundry-sketches-dark.png'
+const IMG_GUIDE_BEFORE   = '/src/assets/images/foundry/foundry-guide-before.png'
+const IMG_GUIDE_AFTER    = '/src/assets/images/foundry/foundry-guide-after.png'
+const IMG_GUIDE_AFTER_D  = '/src/assets/images/foundry/foundry-guide-after-dark.png'
+const IMG_OPTIONS_BEFORE = '/src/assets/images/foundry/foundry-options-before.png'
+const VID_OPTIONS_AFTER  = '/src/assets/videos/foundry-options-after.mp4'   // iPhone → iPad portrait → landscape → iPhone, looping
+const VID_OPTIONS_AFTER_D = '/src/assets/videos/foundry-options-after-dark.mp4'
 
 /**
  * softImg - an <img> that degrades to a labelled placeholder instead of a
@@ -75,6 +75,48 @@ const themed = (light, dark, alt, cls = 'cs-cover-img') =>
 
 
 /* ─────────────────────────────────────────────────────────────
+   FoundryLockup - the Rayo Labs tool lockup: the Labs mark, RAYO LABS
+   in mono caps, then the tool's name. Drawn from the Rayo Labs brand
+   package's own geometry (the 6C mark, small optical size: solid
+   nodes, the heavier stroke) so it matches Foundry's header exactly.
+   The gradient id is per instance: the face is mounted more than once,
+   and a gradient referenced from a hidden copy doesn't paint.
+   ───────────────────────────────────────────────────────────── */
+const LABS_WAVE =
+  'M449 213.23H307.44C318.29 108.15 350.52 72.02 386.86 71.67C430.04 71.25 449 129.85 449 213.23Z' +
+  'M255.62 313.03C284.81 313.03 301.09 274.73 307.44 213.23H202.69C208.62 277.74 224.75 313.03 255.62 313.03Z' +
+  'M98.8 6C36.59 6 10 99.9 10 213.23H202.69C187.58 48.79 140.54 6 98.8 6Z'
+const LABS_NODES = [[10, 213.23], [98.8, 6], [255.62, 313.03], [386.86, 71.67], [449, 213.23]]
+let labsMarkSeq = 0
+
+const FoundryLockup = defineComponent({
+  name: 'FoundryLockup',
+  setup() {
+    const gid = 'rdl-labs-g' + (++labsMarkSeq)
+    return () =>
+      h('span', { class: 'rdl-lockup', role: 'img', 'aria-label': 'Rayo Labs Foundry' }, [
+        h('svg', { class: 'rdl-lockup-mark', viewBox: '-40 -40 539 403', fill: 'none', 'aria-hidden': 'true' }, [
+          h('defs', null, [
+            h('linearGradient', { id: gid, x1: '10', y1: '0', x2: '449', y2: '0', gradientUnits: 'userSpaceOnUse' }, [
+              h('stop', { offset: '0', 'stop-color': '#ED4AD9' }),
+              h('stop', { offset: '1', 'stop-color': '#8132FE' }),
+            ]),
+          ]),
+          h('path', { d: LABS_WAVE, stroke: `url(#${gid})`, 'stroke-width': '26', 'stroke-linejoin': 'round' }),
+          ...LABS_NODES.map(([x, y]) =>
+            h('rect', { x: x - 35, y: y - 35, width: 70, height: 70, rx: 8, class: 'rdl-lockup-node' })
+          ),
+        ]),
+        h('span', { class: 'rdl-lockup-stack', 'aria-hidden': 'true' }, [
+          h('span', { class: 'rdl-lockup-eyebrow' }, 'Rayo Labs'),
+          h('span', { class: 'rdl-lockup-name' }, 'Foundry'),
+        ]),
+      ])
+  },
+})
+
+
+/* ─────────────────────────────────────────────────────────────
    LabLoop - the card face.
 
    One pass of the loop the case study describes, with the things that
@@ -101,7 +143,6 @@ const themed = (light, dark, alt, cls = 'cs-cover-img') =>
    function, so the library, the screens and the later edits to the
    kept screen all agree on where everything is.
    ───────────────────────────────────────────────────────────── */
-const WORD    = 'Rayo Design Lab'
 const PROMPT  = 'Add download function in the Rayo app'
 const PROMPT2 = 'What if the download fails?'
 const TYPE_MS = 46
@@ -446,8 +487,8 @@ const LabLoop = defineComponent({
         // where it ends up: a folder in the archive, with the lab's others
         h('div', { class: 'rdlv-archive' }, Array.from({ length: ARCHIVE_ROWS }, (_, i) => archiveRow(i))),
 
-        // the name, quietly, for the whole pass
-        h('span', { class: 'rdlv-label' }, WORD),
+        // the name, quietly, for the whole pass: Foundry's lockup
+        h('div', { class: 'rdlv-label' }, [h(FoundryLockup)]),
       ])
   },
 })
@@ -564,12 +605,12 @@ const BETS = [
 ]
 
 /* ─────────────────────────────────────────────────────────────
-   BetSwitcher - a replica of the lab's own controls rail.
+   BetSwitcher - Foundry's option menu, quoted.
 
-   The panel on the left is the exploration's treatment list as it
-   appears in the Design Lab; the panel on the right is the bet for
-   whichever option is selected. No phone preview: the point here is
-   the argument, not the screen.
+   The menu that drops from the option chip in Foundry's bar: the
+   options down the left, under All options; the bet for whichever is
+   picked on the right. No phone preview: the point here is the
+   argument, not the screen.
    ───────────────────────────────────────────────────────────── */
 const BetSwitcher = defineComponent({
   name: 'BetSwitcher',
@@ -577,31 +618,41 @@ const BetSwitcher = defineComponent({
     const active = ref(BETS[0])
 
     return () =>
-      h('div', { class: 'rdl-lab cs-reveal' }, [
-        h('div', { class: 'rdl-lab-rail' }, [
-          h('div', { class: 'rdl-lab-head' }, [
-            h('span', { class: 'rdl-lab-title' }, 'Downloading in the player'),
-            h('span', { class: 'rdl-lab-help', 'aria-hidden': 'true' }, '?'),
-          ]),
-          h('span', { class: 'rdl-lab-group' }, 'Treatment'),
-          h('div', { class: 'rdl-lab-opts', role: 'group', 'aria-label': 'Treatment' },
-            BETS.map(b =>
-              h('button', {
-                key: b.id,
-                class: ['rdl-lab-opt', active.value.id === b.id ? 'rdl-lab-opt--on' : ''].filter(Boolean).join(' '),
-                'aria-pressed': String(active.value.id === b.id),
-                onClick: () => { active.value = b },
-              }, b.label)
-            )
-          ),
+      h('div', { class: 'rdl-lab rdl-lab--menu cs-reveal' }, [
+        h('div', { class: 'rdl-lab-bar', 'aria-hidden': 'true' }, [
+          h('span', { class: 'rdl-anat-chip' }, [h('i', { class: 'rdl-anat-glyph rdl-anat-glyph--panel' }), 'Details']),
+          h('span', { class: 'rdl-anat-chip rdl-anat-chip--option' }, [active.value.label, h('span', { class: 'rdl-anat-chev' })]),
+          h('span', { class: 'rdl-anat-chip' }, [h('i', { class: 'rdl-anat-glyph rdl-anat-glyph--sliders' }), 'Options']),
         ]),
-        h('div', { class: 'rdl-lab-note' }, [
-          h('span', { class: 'rdl-lab-note-label' }, [
-            'The bet',
+        h('div', { class: 'rdl-lab-menu' }, [
+          h('div', { class: 'rdl-lab-list' }, [
+            h('span', { class: 'rdl-lab-group' }, 'Option'),
+            h('span', { class: 'rdl-lab-all', 'aria-hidden': 'true' }, [
+              h('i', { class: 'rdl-lab-all-ico' }),
+              'All options',
+              h('span', { class: 'rdl-lab-all-note' }, 'Side by side'),
+            ]),
+            h('span', { class: 'rdl-lab-sep', 'aria-hidden': 'true' }),
+            h('div', { class: 'rdl-lab-opts', role: 'group', 'aria-label': 'Downloading in the player: option' },
+              BETS.map(b =>
+                h('button', {
+                  key: b.id,
+                  class: ['rdl-lab-opt', active.value.id === b.id ? 'rdl-lab-opt--on' : ''].filter(Boolean).join(' '),
+                  'aria-pressed': String(active.value.id === b.id),
+                  onClick: () => { active.value = b },
+                }, b.label)
+              )
+            ),
+          ]),
+          h('div', { class: 'rdl-lab-note' }, [
+            h('div', { class: 'rdl-lab-note-head' }, [
+              h('span', { class: 'rdl-lab-note-title' }, active.value.label),
+              h('span', { class: 'rdl-lab-note-label' }, 'The bet'),
+            ]),
             active.value.rec ? h('span', { class: 'rdl-lab-flag rdl-lab-flag--rec' }, 'Recommended') : null,
             active.value.rejected ? h('span', { class: 'rdl-lab-flag' }, 'Rejected') : null,
+            h('p', { class: 'rdl-lab-note-text' }, active.value.text),
           ]),
-          h('p', { class: 'rdl-lab-note-text' }, active.value.text),
         ]),
       ])
   },
@@ -629,32 +680,35 @@ const StateWalk = defineComponent({
     // Opens on `waiting` - it is the state the section exists to talk about.
     const active = ref(STATES.find(x => x.id === 'waiting'))
 
+    // Drawn as Foundry's Options panel: the conditions every direction is
+    // seen in, one radio list per setting, with a Details card beside it.
     return () =>
       h('div', { class: 'rdl-lab cs-reveal' }, [
         h('div', { class: 'rdl-lab-rail' }, [
           h('div', { class: 'rdl-lab-head' }, [
-            h('span', { class: 'rdl-lab-title' }, 'Download control'),
-            h('span', { class: 'rdl-lab-help', 'aria-hidden': 'true' }, '?'),
+            h('span', { class: 'rdl-lab-title' }, 'Prototype options'),
+            h('span', { class: 'rdl-lab-sub' }, 'Download control'),
           ]),
-          h('span', { class: 'rdl-lab-group' }, 'State'),
-          h('div', { class: 'rdl-lab-opts', role: 'group', 'aria-label': 'State' },
+          h('span', { class: 'rdl-lab-group rdl-lab-group--strong' }, 'State'),
+          h('div', { class: 'rdl-lab-radios', role: 'radiogroup', 'aria-label': 'State' },
             STATES.map(st =>
               h('button', {
                 key: st.id,
-                class: [
-                  'rdl-lab-opt',
-                  st.branch ? 'rdl-lab-opt--branch' : '',
-                  active.value.id === st.id ? 'rdl-lab-opt--on' : '',
-                ].filter(Boolean).join(' '),
-                'aria-pressed': String(active.value.id === st.id),
+                role: 'radio',
+                class: ['rdl-lab-radio', active.value.id === st.id ? 'rdl-lab-radio--on' : ''].filter(Boolean).join(' '),
+                'aria-checked': String(active.value.id === st.id),
                 onClick: () => { active.value = st },
-              }, st.name)
+              }, [
+                h('i', { class: 'rdl-lab-radio-dot', 'aria-hidden': 'true' }),
+                st.name,
+                st.branch ? h('span', { class: 'rdl-lab-branch' }, 'Branch') : null,
+              ])
             )
           ),
-          h('p', { class: 'rdl-lab-foot' }, 'The first four are the main line. The outlined two branch off it, and they are the ones most designs skip.'),
+          h('p', { class: 'rdl-lab-foot' }, 'The first four are the main line. The two marked Branch leave it, and they are the ones most designs skip.'),
         ]),
-        h('div', { class: 'rdl-lab-note' }, [
-          h('span', { class: 'rdl-lab-note-label' }, active.value.name),
+        h('div', { class: 'rdl-lab-note rdl-lab-note--card' }, [
+          h('span', { class: 'rdl-lab-card-label' }, active.value.name),
           h('p', { class: 'rdl-lab-note-text' }, active.value.desc),
         ]),
       ])
@@ -730,63 +784,62 @@ const ContractFile = () =>
    Drawn diagrams - inline SVG, theme-aware via currentColor.
    ───────────────────────────────────────────────────────────── */
 
-// Cover: the anatomy of one exploration. The phone is an empty outline.
+// Cover: the anatomy of one exploration, as Foundry lays it out now. The
+// bar over the frame (Details, the option, the Options panel, the face and
+// the theme), the Details column on the left with the bet and the notes, and
+// the screen under test. The phone is an empty outline.
 const HarnessAnatomy = () =>
   h('div', { class: 'rdl-fig rdl-fig--cover cs-reveal' }, [
     h('div', { class: 'rdl-anat' }, [
 
-      // the options bar over the frame, as the lab draws it
+      // the bar over the frame
       h('div', { class: 'rdl-anat-bar' }, [
-        h('span', { class: 'rdl-anat-help', 'aria-hidden': 'true' }, '?'),
         h('span', { class: 'rdl-anat-chip rdl-anat-chip--on' }, [
+          h('i', { class: 'rdl-anat-glyph rdl-anat-glyph--panel', 'aria-hidden': 'true' }),
+          'Details',
+        ]),
+        h('span', { class: 'rdl-anat-chip rdl-anat-chip--option' }, [
           h('span', { class: 'rdl-anat-chip-key' }, 'A'),
           h('span', { class: 'rdl-anat-chip-sep' }, '·'),
           'Which design',
           h('span', { class: 'rdl-anat-chev', 'aria-hidden': 'true' }),
         ]),
         h('span', { class: 'rdl-anat-chip' }, [
-          h('span', { class: 'rdl-anat-chip-name' }, 'State'),
-          'What condition',
-          h('span', { class: 'rdl-anat-chev', 'aria-hidden': 'true' }),
+          h('i', { class: 'rdl-anat-glyph rdl-anat-glyph--sliders', 'aria-hidden': 'true' }),
+          'Options',
+          h('span', { class: 'rdl-anat-chip-name' }, 'What condition'),
         ]),
+        h('span', { class: 'rdl-anat-rule', 'aria-hidden': 'true' }),
         h('span', { class: 'rdl-anat-view', 'aria-hidden': 'true' }, [
           h('i', { class: 'rdl-anat-ico rdl-anat-ico--phone' }),
           h('i', { class: 'rdl-anat-ico rdl-anat-ico--sun' }),
         ]),
       ]),
 
-      // the stage: the option menu open over the frame, the bet beside the list
+      // the stage: the Details column beside the screen under test
       h('div', { class: 'rdl-anat-stage' }, [
-        h('div', { class: 'rdl-anat-menu' }, [
-          h('div', { class: 'rdl-anat-menu-list' }, [
-            h('span', { class: 'rdl-anat-label' }, 'Option'),
-            h('span', { class: 'rdl-anat-item rdl-anat-item--on' }, 'A'),
-            h('span', { class: 'rdl-anat-item' }, 'B'),
-            h('span', { class: 'rdl-anat-item' }, 'C'),
-            h('span', { class: 'rdl-anat-item' }, 'D'),
+        h('div', { class: 'rdl-anat-details' }, [
+          h('div', { class: 'rdl-anat-card' }, [
+            h('span', { class: 'rdl-anat-title' }, 'The exploration'),
+            h('span', { class: 'rdl-anat-line' }),
+            h('span', { class: 'rdl-anat-line rdl-anat-line--short' }),
           ]),
-          h('div', { class: 'rdl-anat-menu-bet' }, [
-            h('span', { class: 'rdl-anat-label rdl-anat-label--bet' }, 'The bet'),
+          h('div', { class: 'rdl-anat-card' }, [
+            h('span', { class: 'rdl-anat-label' }, 'The bet'),
+            h('span', { class: 'rdl-anat-bet' }, [h('strong', null, 'A · Which design.'), ' What it’s good for, and what it costs.']),
             h('span', { class: 'rdl-anat-line' }),
+            h('span', { class: 'rdl-anat-line rdl-anat-line--short' }),
+          ]),
+          h('div', { class: 'rdl-anat-card' }, [
+            h('span', { class: 'rdl-anat-label' }, 'Needs a system decision'),
             h('span', { class: 'rdl-anat-line' }),
+            h('span', { class: 'rdl-anat-line rdl-anat-line--short' }),
+            h('span', { class: 'rdl-anat-label rdl-anat-label--gap' }, 'Still unverified'),
             h('span', { class: 'rdl-anat-line rdl-anat-line--short' }),
           ]),
         ]),
         h('div', { class: 'rdl-anat-phone' }, [
           h('span', { class: 'rdl-anat-phone-note' }, 'the screen under test'),
-        ]),
-      ]),
-
-      // the notes, under About
-      h('div', { class: 'rdl-anat-notes' }, [
-        h('div', { class: 'rdl-anat-note' }, [
-          h('span', { class: 'rdl-anat-label' }, 'Needs a system decision'),
-          h('span', { class: 'rdl-anat-line' }),
-          h('span', { class: 'rdl-anat-line rdl-anat-line--short' }),
-        ]),
-        h('div', { class: 'rdl-anat-note' }, [
-          h('span', { class: 'rdl-anat-label' }, 'Still unverified'),
-          h('span', { class: 'rdl-anat-line rdl-anat-line--short' }),
         ]),
       ]),
     ]),
@@ -844,7 +897,7 @@ const GlassSpecimen = defineComponent({
           // header island
           h('div', { class: 'gs-pane gs-island', 'data-glass': '' }, [
             h('span', { class: 'gs-mark', 'aria-hidden': 'true' }),
-            h('span', { class: 'gs-brand' }, 'Rayo Design Lab'),
+            h('span', { class: 'gs-brand' }, 'Rayo Labs Foundry'),
             h('span', { class: 'gs-seg' }, [
               h('span', { class: 'gs-seg-opt gs-seg-opt--on' }, 'Prototypes'),
               h('span', { class: 'gs-seg-opt' }, 'Components'),
@@ -880,10 +933,10 @@ const FLOW = [
     ['4', 'Open a pull request',   'When it’s worth the rest of the team seeing.'],
   ]},
   { lane: 'Another designer', steps: [
-    ['5', 'Review and approve',    'One approval merges an exploration. Only the foundations need mine.'],
+    ['5', 'Review and approve',    'One approval merges an exploration. Only the foundations need a code owner’s.'],
   ]},
   { lane: 'Automatic', steps: [
-    ['6', 'It publishes itself',   'A build check, then merging to main deploys the lab.'],
+    ['6', 'It publishes itself',   'A build check, then merging to main deploys Foundry.'],
     ['7', 'Everyone has it',       'One internal link, never out of date.'],
   ]},
 ]
@@ -979,25 +1032,25 @@ export default defineComponent({
             full(
               h('p', { class: 'cs-body-text' }, 'Exploring a design properly is expensive, so a feature gets one direction drawn at its happy path, and the states that actually decide it never get drawn at all. AI looked like the fix, and at first it made things worse: nearly right, which is the worst kind of wrong. And even once I’d got it working, it only worked for me.'),
 
-              h('p', { class: 'cs-body-text' }, 'So I built the Rayo Design Lab: a platform where AI builds inside our own design system, with the rules written where it can read them, and where any designer - no Terminal, no git, no code - can brief it, see several directions side by side in every state, and share the result. The team works in it now. A prototype that took days to draw and link in Figma is a brief and a conversation, and the time that frees goes on looking at more ideas before we choose.'),
+              h('p', { class: 'cs-body-text' }, 'So I built Rayo Labs Foundry: a platform where AI builds inside our own design system, with the rules written where it can read them, and where any designer - no Terminal, no git, no code - can brief it, see several directions side by side in every state, and share the result. The team works in it now. A prototype that took days to draw and link in Figma is a brief and a conversation, and the time that frees goes on looking at more ideas before we choose.'),
             ),
 
             h('h2', { class: 'cs-section-title' }, 'My role'),
-            h('p', { class: 'cs-body-text' }, 'Design and development. I built the lab, designed the workflow and the Guide that get the team into it, and set up how work is checked and reviewed. I own the foundations every prototype sits on; the explorations are the team’s.'),
+            h('p', { class: 'cs-body-text' }, 'Design and development. I built Foundry, designed the workflow and the Guide that get the team into it, and set up how work is checked and reviewed. I own the foundations every prototype sits on, with a second code owner; the explorations are the team’s.'),
 
             h('h2', { class: 'cs-section-title' }, 'Impact'),
 
-            h('h3', { class: 'cs-subsection-title' }, '⛹️‍♂️ The whole team can build with AI, not just the person who set it up'),
+            h('h3', { class: 'cs-subsection-title' }, '👷‍♂️ The whole team can build with AI, not just the person who set it up'),
             full(h('p', { class: 'cs-body-text' }, 'Every designer on the team has set up from the Guide alone, without a session with me. The whole workflow is four commands, each with a button that opens Claude with the prompt already typed, and a button that messages me on Teams if it goes wrong.')),
 
-            h('h3', { class: 'cs-subsection-title' }, '⚡ Days of linking screens in Figma become a brief'),
+            h('h3', { class: 'cs-subsection-title' }, '👾 Days of linking screens in Figma become a brief'),
             full(h('p', { class: 'cs-body-text' }, 'A clickable prototype with its states used to mean days of drawing and linking screens, and re-linking them after every change. Now it’s a sentence or a pasted brief, a couple of questions, and a working prototype in the real components, in code where a state is a prop rather than another screen.')),
 
-            h('h3', { class: 'cs-subsection-title' }, '🗺️ A feature arrives as competing directions, not one frame'),
+            h('h3', { class: 'cs-subsection-title' }, '🔀 A feature arrives as competing directions, not one frame'),
             full(h('p', { class: 'cs-body-text' }, 'Every exploration starts as three directions sketched side by side - one close to today’s app, two bold - before anything is built out. Each option states what it’s betting and what it costs, in the frame, next to the thing it describes.')),
 
             h('h3', { class: 'cs-subsection-title' }, '💡 New ideas land inside the product, not beside it'),
-            full(h('p', { class: 'cs-body-text' }, 'The lab keeps the app’s own screens as they actually are, so a new idea gets designed into the real screen rather than generated as a fresh page of invented parts. That’s the difference between reviewing a change to the product and reviewing something that merely resembles it.')),
+            full(h('p', { class: 'cs-body-text' }, 'Foundry keeps the app’s own screens as they actually are, so a new idea gets designed into the real screen rather than generated as a fresh page of invented parts. That’s the difference between reviewing a change to the product and reviewing something that merely resembles it.')),
 
             h('h3', { class: 'cs-subsection-title' }, '⚠️ States we’d have got to last'),
             full(h('p', { class: 'cs-body-text' }, 'Building this way surfaces the states nobody has got to yet, the ones that are neither an error nor progress. More than once they’ve changed the direction we took rather than just how quickly we got there.')),
@@ -1046,23 +1099,23 @@ export default defineComponent({
                 ' find the missing rule, write it into the contract, run it again. The same rule turned out to apply to people, and it comes back later.',
               ]),
 
-              h('p', { class: 'cs-body-text' }, 'The last piece was Pages. Once the team was exploring, the screens their ideas sat on drifted: every prototype rebuilt the existing screen first, and every rebuild lost something. Five ended up with a nav bar 20 points taller than the app’s, because there was no correct version to copy. So the lab grew Production: every screen in the app rebuilt as it is, on iPhone, iPad and Android, its source named, and not allowed to improve the screen even where the screen is wrong. A prototype now starts from a Page, so what differs between directions is the idea, not the screen underneath.'),
+              h('p', { class: 'cs-body-text' }, 'The last piece was Pages. Once the team was exploring, the screens their ideas sat on drifted: every prototype rebuilt the existing screen first, and every rebuild lost something. Five ended up with a nav bar 20 points taller than the app’s, because there was no correct version to copy. So Foundry grew Production: every screen in the app rebuilt as it is, on iPhone, iPad and Android, its source named, and not allowed to improve the screen even where the screen is wrong. A prototype now starts from a Page, so what differs between directions is the idea, not the screen underneath.'),
             ),
           ]),
 
-          themed(VID_PAGES, VID_PAGES_D, 'The For you tab as a Page in the lab, switched through its faces: iOS 26, iOS 18, Android, then dark appearance and the Danish market, and back to iOS 26 in English, light'),
+          themed(VID_PAGES, VID_PAGES_D, 'The For you tab as a Page in Foundry, switched through its faces: iOS 26, iOS 18, Android, then dark appearance and the Danish market, and back to iOS 26 in English, light'),
           h('p', { class: 'cs-hint' }, 'The For you tab as a Page: one truth, every face - iOS 26, iOS 18, Android, light and dark, and the Danish market - and the rest of the app in the sidebar'),
 
           h('div', { class: 'cs-body cs-body--continued' }, [
             h('h2', { class: 'cs-section-title' }, 'Then it became a place to explore'),
 
             full(
-              h('p', { class: 'cs-body-text' }, 'In code a state is a prop, not another screen, and that single difference is what makes exploring several directions in all their states affordable. So the lab grew a harness, built around the argument rather than the screen. Each exploration has two sets of controls: one switches the design option, the other the state - offline, error, loading, locked. Any option can be seen in any state, which a static mockup can’t do, and Compare puts them all on screen at once.'),
+              h('p', { class: 'cs-body-text' }, 'In code a state is a prop, not another screen, and that single difference is what makes exploring several directions in all their states affordable. So Foundry grew a harness, built around the argument rather than the screen. Each exploration has two sets of controls: one switches the design option, the other the state - offline, error, loading, locked. Any option can be seen in any state, which a static mockup can’t do, and Compare puts them all on screen at once.'),
 
               ),
           ]),
 
-          themed(IMG_HARNESS_V2, IMG_HARNESS_V2_D, 'The prototype harness: the options bar over the phone frame, with the Option menu open listing directions A to F and the bet for the selected one beside them'),
+          themed(IMG_HARNESS_V2, IMG_HARNESS_V2_D, 'The prototype harness in Foundry: the bar over the phone frame, with the Option menu open listing directions A to C under All options, and the bet for the selected one, Pocket station, beside them'),
           h('p', { class: 'cs-hint' }, 'An exploration in the harness: every option in one menu, with its bet beside it'),
 
           h('div', { class: 'cs-body cs-body--continued' }, [
@@ -1089,16 +1142,16 @@ export default defineComponent({
 
             h(StateWalk),
             h(InteractiveTag, { hint: 'Step through the six states', centered: true }),
+          ]),
 
+          themed(IMG_WAITING, IMG_WAITING_D, 'An offline-listening direction in Foundry with the connection set to mobile data: tapping download on an episode opens a sheet - You’re not on Wi-Fi, the episode is about 44 MB - with Download now, Later, on Wi-Fi, and View downloads'),
+          h('p', { class: 'cs-hint' }, 'The waiting state, built: on mobile data, a download asks before it spends your data'),
+
+          h('div', { class: 'cs-body cs-body--continued' }, [
             full(
               h('p', { class: 'cs-body-text' }, 'The other was a toggle on the show page: keep the newest episodes on this phone, on Wi-Fi, and they play without a signal. The download button on each episode stays; this sits above it, for the shows you never want to be without. One decision instead of a chore every week, and the kind of thing that only shows up when a direction is built out properly rather than drawn.'),
             ),
-          ]),
 
-          themed(IMG_KEPT, IMG_KEPT_D, 'The offline-listening exploration in the lab, direction B on the show page: a Keep new episodes on this phone toggle above the episode list, and the mini player holding a paused episode of the show'),
-          h('p', { class: 'cs-hint' }, 'Example of a great suggestion that we kept'),
-
-          h('div', { class: 'cs-body cs-body--continued' }, [
             full(
               h('p', { class: 'cs-body-text' }, [
                 'I don’t read that as the model being clever. The house rules say build the unhappy states; the design doc says a screen isn’t finished until loading, empty, error and locked exist. A rule I’d written got applied further than I’d applied it myself, because state exploration is tedious and humans do it last. ',
@@ -1116,7 +1169,7 @@ export default defineComponent({
               h('p', { class: 'cs-body-text' }, [
                 'I cut the process to what a designer actually does and made each step one command: ',
                 h('strong', null, '/start'),
-                ' opens the lab, gets everyone’s latest work and puts you on your own branch; ',
+                ' opens Foundry, gets everyone’s latest work and puts you on your own branch; ',
                 h('strong', null, '/new-prototype'),
                 ' takes the brief; ',
                 h('strong', null, '/save'),
@@ -1128,7 +1181,7 @@ export default defineComponent({
 
           ]),
 
-          themed(IMG_SKILLS, IMG_SKILLS_D, 'The Guide’s Skills chapter: a table of the lab’s commands - start, setup-design-lab, new-prototype, save, submit and review-prototype - with what each does, how it starts and what to say'),
+          themed(IMG_SKILLS, IMG_SKILLS_D, 'The Guide’s Skills chapter in Foundry: a table of its commands - start, setup-foundry, new-prototype, save, submit, test-prototype and more - with what each does, how it starts and what to say'),
           h('p', { class: 'cs-hint' }, 'The skills, as the Guide lists them: what each one does, how it starts, and what to say'),
 
           h('div', { class: 'cs-body cs-body--continued' }, [
@@ -1148,21 +1201,21 @@ export default defineComponent({
             ),
           ]),
 
-          themed(IMG_SKETCHES, IMG_SKETCHES_D, 'Compare in the lab: the three offline-listening directions side by side with the Screen set to Offline, each with its name and bet above its phone frame - a downloads list, a shelf of what is on the phone, and a pocket station that keeps playing'),
+          themed(IMG_SKETCHES, IMG_SKETCHES_D, 'All options in Foundry: the three offline-listening directions side by side with the Screen set to Offline, each named above its phone frame - a downloads list, a shelf of what is on the phone, and a pocket station that keeps playing'),
           h('p', { class: 'cs-hint' }, 'Compare: three answers to the same question, side by side, with the connection switched off for all of them'),
 
           h('div', { class: 'cs-body cs-body--continued' }, [
             h('h3', { class: 'cs-subsection-title' }, 'A Guide that does the typing'),
 
             full(
-              h('p', { class: 'cs-body-text' }, 'The lab carries its own Guide, written for someone who has never opened Terminal. It started as a manual: eleven chapters, read top to bottom, that told you what to type. It’s now a workflow: a one-time setup, then the four steps drawn as a stepper across the top of every page, so you always know which one you’re on.'),
+              h('p', { class: 'cs-body-text' }, 'Foundry carries its own Guide, written for someone who has never opened Terminal. It started as a manual: eleven chapters, read top to bottom, that told you what to type. It’s now a workflow: a one-time setup, then the four steps drawn as a stepper across the top of every page, so you always know which one you’re on.'),
 
               h('p', { class: 'cs-body-text' }, [
                 'What changed most is that it stopped asking people to type. Every step has a ',
                 h('strong', null, 'Copy'),
                 ' button for the exact command, because retyping is where a branch name gets mistyped, and an ',
                 h('strong', null, 'Open in Claude'),
-                ' button that opens the app with the prompt already in the box and the lab folder chosen. Setup is two downloads and one button. When something goes wrong, ',
+                ' button that opens the app with the prompt already in the box and the Foundry folder chosen. Setup is two downloads and one button. When something goes wrong, ',
                 h('strong', null, 'Message Alex on Teams'),
                 ' opens a chat with the message already drafted - which step, and a space for what Claude said - so asking for help costs one click.',
               ]),
@@ -1189,10 +1242,10 @@ export default defineComponent({
             h('h3', { class: 'cs-subsection-title' }, 'You can’t break it, and that’s enforced'),
 
             full(
-              h('p', { class: 'cs-body-text' }, 'The line in the Guide that does the most work is near the top: you can’t break it. For someone who has never used git, that matters more than any instruction, so it isn’t a promise, it’s built in. Everyone works on their own branch; nothing reaches the published lab until it’s reviewed. Claude itself is fenced: a hook stops it touching anything platform-owned without asking, and refuses to hand-edit generated files at all. The build fails on a literal colour or font, so a prototype can’t quietly drift off-system.'),
+              h('p', { class: 'cs-body-text' }, 'The line in the Guide that does the most work is near the top: you can’t break it. For someone who has never used git, that matters more than any instruction, so it isn’t a promise, it’s built in. Everyone works on their own branch; nothing reaches the published Foundry until it’s reviewed. Claude itself is fenced: a hook stops it touching anything platform-owned without asking, and refuses to hand-edit generated files at all. The build fails on a literal colour or font, so a prototype can’t quietly drift off-system.'),
 
               h('p', { class: 'cs-body-text' }, [
-                'Approval was the other bottleneck. Every pull request needs one approval and a passing build, and any designer’s approval merges an exploration; only the foundations every prototype sits on need mine, because a change there moves everyone else’s screens. In practice the reviews have all been mine so far - reviewing each other is the next habit to form. Merging publishes the lab, so ',
+                'Approval was the other bottleneck. Every pull request needs one approval and a passing build, and any designer’s approval merges an exploration; only the foundations every prototype sits on need a code owner’s, because a change there moves everyone else’s screens. That used to mean me, which made me the bottleneck the whole platform was built to remove. So there are now two code owners: Foundry keeps moving when I’m on holiday, and its upkeep doesn’t depend on any one person being here. In practice the reviews of explorations have all been mine so far - reviewing each other is the next habit to form. Merging publishes Foundry, so ',
                 h('strong', null, 'an exploration is a link, never an export, and never out of date because it is the repo.'),
               ]),
             ),
@@ -1202,13 +1255,13 @@ export default defineComponent({
           h('p', { class: 'cs-hint' }, 'From a blank Mac to the whole team, with no step that waits for me'),
 
           h('div', { class: 'cs-body cs-body--continued' }, [
-            h('h2', { class: 'cs-section-title' }, 'Designing the lab itself'),
+            h('h2', { class: 'cs-section-title' }, 'Designing Foundry itself'),
 
             full(
-              h('p', { class: 'cs-body-text' }, 'The look is the Bauer AI team’s design system - their canvas, glass, type and components, used as they ship - so the lab sits with the rest of Bauer’s AI tools and I don’t maintain a visual language of my own. Everything else is mine: what the lab does, how it is laid out, how it moves.'),
+              h('p', { class: 'cs-body-text' }, 'The look is the Bauer AI team’s design system - their canvas, glass, type and components, used as they ship - so Foundry sits with the rest of Bauer’s AI tools and I don’t maintain a visual language of my own. Everything else is mine: what Foundry does, how it is laid out, how it moves.'),
 
               h('p', { class: 'cs-body-text' }, [
-                'The options used to sit in a column beside the frame and took a third of a laptop window. They are now one bar over it, so the screen under review is as big as the window allows and the option and state chips are always in reach. The bar glides between screens, the view controls merge and split with the window, and the theme switch previews before it spreads. One rule holds all of it: ',
+                'The options used to sit in a column beside the frame and took a third of a laptop window. They are now one bar over it, so the screen under review is as big as the window allows and the option menu and the Options panel are always in reach. The bar glides between screens, the view controls merge and split with the window, and the theme switch previews before it spreads. One rule holds all of it: ',
                 h('strong', null, 'the chrome is Bauer’s, the screen under review is Rayo’s'),
                 ', and nothing of theirs reaches inside the frame.',
               ]),
@@ -1219,10 +1272,10 @@ export default defineComponent({
             before:    IMG_OPTIONS_BEFORE,
             after:     VID_OPTIONS_AFTER,
             afterDark: VID_OPTIONS_AFTER_D,
-            beforeAlt: 'Before: the lab’s own dark glass chrome, seven rows of switches in a column beside an iPad landscape Page that is cut off at the edge of the window',
+            beforeAlt: 'Before: Foundry’s old dark glass chrome, seven rows of switches in a column beside an iPad landscape Page that is cut off at the edge of the window',
             afterAlt:  'After: the Bauer AI design system chrome with one options bar over the frame, switching the same For you Page from iPhone to iPad portrait to iPad landscape and back, the frame resizing and rotating to fit',
           }),
-          h('p', { class: 'cs-hint' }, 'Old and new: the lab’s own chrome with a column of switches beside a cut-off iPad, then the Bauer AI design system with one bar over the frame, and the frame changing device under it'),
+          h('p', { class: 'cs-hint' }, 'Old and new: Foundry’s old chrome with a column of switches beside a cut-off iPad, then the Bauer AI design system with one bar over the frame, and the frame changing device under it'),
 
           h('div', { class: 'cs-body cs-body--continued' }, [
             h('h2', { class: 'cs-section-title' }, 'Where the team is with it'),
