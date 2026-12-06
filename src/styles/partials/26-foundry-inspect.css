@@ -420,3 +420,37 @@
   cursor: pointer;
 }
 .fid-ticket svg { width: 16px; height: 16px; }
+
+/* ── Card ground ──────────────────────────────────────────────
+   The card is a dark bento card under a full-bleed face. Give the card the
+   face's own ground (and a matching edge), so the corners' anti-aliasing
+   blends into the same colour instead of a lighter ring, in both themes.
+   Same treatment as the Design Lab card (18-design-lab.css). */
+.foundry-inspect-card,
+.foundry-inspect-card.bento-card.dark,
+.fim-hero-wrap {
+  background: #F2EEFB;
+  border-color: rgba(71, 0, 163, 0.10);
+  --color-card-inset-top:    rgba(255, 255, 255, 0.90);
+  --color-card-inset-bottom: rgba(0, 0, 0, 0.04);
+  transition: background 0.5s ease, box-shadow 0.3s ease, transform 0.15s ease;
+}
+[data-theme="dark"] .foundry-inspect-card,
+[data-theme="dark"] .foundry-inspect-card.bento-card.dark,
+[data-theme="dark"] .fim-hero-wrap {
+  background: #14121C;
+  border-color: rgba(255, 255, 255, 0.06);
+  --color-card-inset-top:    rgba(255, 255, 255, 0.10);
+  --color-card-inset-bottom: rgba(0, 0, 0, 0.30);
+}
+/* Under the face sit the card's grain (::before) and its hero screenshot
+   (.fim-image, for the open animation). The face's own rounded edge is
+   anti-aliased, and through it the light screenshot drew a bright ring on
+   the dark corners. So the face runs 1px past the card's edge: the card's
+   overflow clip makes the curve instead, against a ground of the same colour. */
+.foundry-inspect-card::before { display: none; }
+.foundry-inspect-card > .fim-face { inset: -1px; }
+/* The same for the open case study's hero and the card's flight into it,
+   where the hero screenshot sits under the face in the same way. */
+.fim-hero-overlay,
+.fim-fly-overlay { inset: -1px; }
