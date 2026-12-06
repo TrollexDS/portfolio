@@ -63,7 +63,7 @@ export default defineComponent({
         imageSrc: IMG_HERO,
         imageClass: 'fim-image',
         heroWrapClass: 'fim-hero-wrap',
-        tooltip: 'What is this,\nand who owns it? 🔍',
+        tooltip: 'Letting markets plan their app\nfrom screens that explain themselves 🔍',
         heroSize: 448,
       }, {
         default: () => [face()],
