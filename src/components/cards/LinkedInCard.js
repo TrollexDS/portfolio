@@ -2,7 +2,7 @@ import { defineComponent, h, ref, onMounted, onBeforeUnmount } from 'vue'
 import { ICON_EXTERNAL_LINK } from '../../assets/icons/icons.js'
 
 const HREF    = 'https://www.linkedin.com/in/alexmchiu/'
-const TOOLTIP = 'Connect with me on LinkedIn 💼'
+const TOOLTIP = 'Connect with me on LinkedIn 💼\nAdd a note so I know you\'re from here'
 
 export default defineComponent({
   name: 'LinkedInCard',
